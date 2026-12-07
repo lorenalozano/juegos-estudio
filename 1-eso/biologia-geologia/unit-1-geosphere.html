@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Juegos de estudio · 1º ESO · Biology · Unit 1 Geosphere</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../estilos.css">
+<style>
+/* Estilos propios del menú de Biology */
+:root{--u2:#2d5fb3;--u2s:#e3ecf8;--u1:#9a5a2b;--u1s:#f3e9df;--ok:#1f8a4c}
+@media (prefers-color-scheme:dark){:root{--u2:#7aa5ee;--u2s:#1c2a40;--u1:#e0a273;--u1s:#33261c;--ok:#3dbb72}}
+.wrap{max-width:760px;gap:12px}
+.lead{margin-bottom:2px}
+.units{position:sticky;top:0;z-index:5;display:flex;flex-wrap:nowrap;gap:8px;scrollbar-width:none;padding:10px 0;background:var(--bg);overflow-x:auto}
+.units a{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:inherit;text-decoration:none;font-weight:700;font-size:14px}
+.units a .d{width:10px;height:10px;border-radius:50%}
+.unit{scroll-margin-top:72px;display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.hero{border-radius:18px;padding:20px;display:flex;gap:16px;align-items:center;background:var(--us);border:1px solid var(--line)}
+.hero .big{font-size:44px;line-height:1}
+.hero h2{border:0;margin:0;padding:0;color:var(--uc);font-size:22px}
+.hero p{margin-top:4px;font-size:14.5px}
+.u2{--uc:var(--u2);--us:var(--u2s)}
+.u1{--uc:var(--u1);--us:var(--u1s)}
+.label{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;transition:transform .12s,border-color .12s}
+.tile:hover{border-color:var(--uc);transform:translateY(-2px)}
+.tile:focus-visible{outline:3px solid var(--uc);outline-offset:2px}
+.tile .top{display:flex;align-items:center;gap:10px}
+.tile .ic{font-size:28px;line-height:1;width:44px;height:44px;border-radius:12px;background:var(--us);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tile .n{font-size:11.5px;font-weight:700;color:var(--uc);text-transform:uppercase;letter-spacing:.05em}
+.tile b{font-family:"Unbounded",system-ui,sans-serif;font-size:15.5px;line-height:1.25}
+.tile span.d{color:var(--muted);font-size:14px;line-height:1.4}
+.tile.main{flex-direction:row;align-items:center;gap:16px;padding:18px;border:2px solid var(--uc)}
+.tile.main .ic{width:60px;height:60px;font-size:36px}
+.tile.main b{font-size:19px}
+.tile.main .go{margin-left:auto;font-size:22px;color:var(--uc)}
+.tile.exam{border-style:dashed;border-width:1.5px}
+.badge{order:5;align-self:flex-start;margin-top:2px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--ok) 15%,var(--surface));color:var(--ok);display:none}
+.badge.on{display:inline-block}
+.tile.main .badge{position:static;margin-top:4px;align-self:flex-start}
+.tip{font-size:13.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+@media (max-width:480px){.units a{padding:7px 11px;font-size:13px}.hero{padding:16px}.hero .big{font-size:36px}.tile.main{padding:14px}.tile.main .go{display:none}}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← Biology · elegir tema</a>
+<section style="margin-top:0" class="unit u1" id="unit1">
+<div class="hero"><div class="big">🪨</div><div><h2>Unit 1 · Geosphere</h2><p>Capas de la Tierra, átomos y moléculas, minerales, rocas y ciclo de las rocas.</p></div></div>
+
+<p class="label">Repaso de todo el tema</p>
+<a class="tile main" href="geosphere-quest.html" data-k="gq-best"><span class="ic">🌋</span><div><span class="n">Repaso completo</span><br><b>Geosphere Quest</b><br><span class="d">Capas de la Tierra, Mohs, rocas, usos y extracción.</span><span class="badge"></span></div><span class="go">→</span></a>
+
+<p class="label">Reconocer y memorizar</p>
+<div class="grid">
+<a class="tile" href="mineral-quest.html"><div class="top"><span class="ic">💎</span><span class="n">20 minerales</span></div><b>Mineral Quest</b><span class="d">Reconoce cada mineral por su foto y su nombre en inglés y español.</span></a>
+<a class="tile" href="rocks-quest.html" data-k="rq-best"><span class="badge"></span><div class="top"><span class="ic">🪨</span><span class="n">15 rocas</span></div><b>Rock Quest</b><span class="d">Foto, nombre y tipo: ígnea, sedimentaria o metamórfica.</span></a>
+<a class="tile" href="elements-quest.html"><div class="top"><span class="ic">⚛️</span><span class="n">37 elementos</span></div><b>Element Quest</b><span class="d">Símbolos y nombres de los elementos de la tabla periódica.</span></a>
+</div>
+</section>
+</div>
+<script>
+// Marca los juegos ya jugados en este dispositivo (los juegos guardan su mejor puntuación en localStorage).
+(function(){
+  let keys=[];
+  try{for(let i=0;i<localStorage.length;i++)keys.push(localStorage.key(i))}catch(e){return}
+  document.querySelectorAll('[data-k]').forEach(a=>{
+    const b=a.querySelector('.badge');if(!b)return;
+    const n=keys.filter(k=>k.startsWith(a.dataset.k)).length;if(!n)return;
+    b.textContent=a.dataset.m?`✓ ${Math.min(n,+a.dataset.m)}/${a.dataset.m} modos`:'✓ Jugado';b.classList.add('on');
+  });
+  document.querySelectorAll('[data-e]').forEach(a=>{
+    if(keys.includes(a.dataset.e)){const b=a.querySelector('.badge');b.textContent='En curso';b.classList.add('on')}
+  });
+})();
+</script>
+</body>
+</html>

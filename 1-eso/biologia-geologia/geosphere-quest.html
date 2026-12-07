@@ -264,7 +264,7 @@ let opts = {len: store.get('len',10), timer: store.get('timer',true), topic: sto
 let G=null, tick=null;
 function stop(){ if(tick){clearInterval(tick);tick=null} }
 function header(back){
-  return `<div class="top"><div class="brand">Geosphere Quest<small>Biology &amp; Geology · 1º ESO · Unit 1</small></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${/github\.io$/.test(location.hostname)?'<a class="ghost" href="./">← All games</a>':''}${back?'<button class="ghost" id="home">Home</button>':''}</div></div>`;
+  return `<div class="top"><div class="brand">Geosphere Quest<small>Biology &amp; Geology · 1º ESO · Unit 1</small></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${/github\.io$/.test(location.hostname)?'<a class="ghost" href="unit-1-geosphere.html">← Unit 1</a>':''}${back?'<button class="ghost" id="home">Home</button>':''}</div></div>`;
 }
 function bindHome(){const h=document.getElementById('home'); if(h) h.onclick=()=>{stop();home()}}
 function points(ms){return opts.timer?Math.round(500+500*Math.max(0,1-ms/20000)):1000}

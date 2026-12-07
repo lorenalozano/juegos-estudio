@@ -211,7 +211,7 @@ const app=document.getElementById('app');
 let opts={len:store.get('len',10),topic:store.get('topic','all')};
 let G=null;
 function header(back){
-  const gh=/github\.io$/.test(location.hostname)?'<a class="ghost" href="./">← All games</a>':'';
+  const gh=/github\.io$/.test(location.hostname)?'<a class="ghost" href="unit-2-atmosphere.html">← Unit 2</a>':'';
   return `<div class="top"><div class="brand">Atmosphere Quest<small>Biology &amp; Geology · 1º ESO · Unit 2</small></div><div class="row" style="justify-content:flex-end">${gh}${back?'<button class="ghost" id="home">Home</button>':''}</div></div>`;
 }
 function bindHome(){const h=document.getElementById('home');if(h)h.onclick=home}

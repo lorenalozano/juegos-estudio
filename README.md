@@ -15,7 +15,8 @@ estilos.css                 Estilos comunes de todos los menús
   ciencias-naturales/       cuerpo-quest.html
 1-eso/
   index.html                Menú de asignaturas de 1º ESO
-  biologia-geologia/        atmosphere (quest, 6 section games, 2 exams), geosphere, mineral, rocks, elements
+  biologia-geologia/        index.html = elegir tema → unit-2-atmosphere.html / unit-1-geosphere.html
+                            Unit 2: atmosphere (quest, 6 section games, 2 exams) · Unit 1: geosphere, mineral, rocks, elements
   lengua/                   tildes-quest.html
   ingles/                   verb-quest.html
   educacion-fisica/         skeleton-quest.html
@@ -24,7 +25,7 @@ estilos.css                 Estilos comunes de todos los menús
 ## Añadir un juego
 
 1. Guardar el `.html` en `curso/asignatura/` (crear la carpeta si es nueva).
-2. Añadir su tarjeta en el `index.html` de esa asignatura.
+2. Añadir su tarjeta en el `index.html` de esa asignatura (en Biology: en la página de su tema, `unit-N-*.html`; un tema nuevo lleva su tarjeta en `index.html`). En Biology, el botón de volver del juego apunta a la página de su tema.
 3. Actualizar el recuento de juegos en el `index.html` del curso y en la portada.
 4. Si es una asignatura o un curso nuevo, copiar un `index.html` vecino como plantilla.
 
