@@ -61,6 +61,11 @@
 .soon{display:flex;gap:14px;align-items:center;padding:16px 22px;border-radius:20px;border:2px dashed var(--line);color:var(--muted)}
 .soon .em{font-size:30px;opacity:.6}
 @media (max-width:520px){.unitcard{grid-template-columns:1fr;gap:12px;padding:18px}.unitcard .em{width:64px;height:64px;font-size:40px}.unitcard .go{display:none}.unitcard b{font-size:21px}}
+.sect{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:14px 0 0}
+.gen{--uc:var(--accent);--us:color-mix(in srgb,var(--accent) 12%,var(--surface));scroll-margin-top:16px}
+.unitcard.gen{padding:16px 20px;border:1.5px solid var(--line);background:var(--surface)}
+.unitcard.gen .em{width:60px;height:60px;font-size:34px;background:var(--us)}
+.unitcard.gen b{font-size:19px}
 </style>
 </head>
 <body>
@@ -68,19 +73,29 @@
 <a class="back" href="../">← 1º ESO</a>
 <h1>Biology &amp; Geology</h1>
 <p class="lead">1º ESO · ¿Qué tema quieres repasar?</p>
-<div class="pick">
+<p class="sect">Temas</p>
+<div class="pick" style="margin-top:0">
 <a class="unitcard u2 new" href="unit-2-atmosphere.html" data-p="aq-best-,sl-best-,tm-best-,am-best-,as-best-,gl-best-,ca-best-" data-n="7">
 <span class="em">🌍</span>
 <div><span class="k">Unit 2 · tema actual</span><b>Atmosphere</b><span class="d">Capas, historia de la atmósfera, composición del aire, funciones, efecto invernadero y contaminación.</span>
 <div class="chips"><span>🎮 7 juegos</span><span>📝 2 exámenes</span><span class="prog"></span></div></div>
 <span class="go">→</span></a>
-<a class="unitcard u1" href="unit-1-geosphere.html" data-p="gq-best,rq-best" data-n="4">
+<a class="unitcard u1" href="unit-1-geosphere.html" data-p="gq-best,rq-best" data-n="3">
 <span class="em">🪨</span>
 <div><span class="k">Unit 1</span><b>Geosphere</b><span class="d">Capas de la Tierra, átomos y moléculas, minerales, rocas y ciclo de las rocas.</span>
-<div class="chips"><span>🎮 4 juegos</span><span class="prog"></span></div></div>
+<div class="chips"><span>🎮 3 juegos</span><span class="prog"></span></div></div>
 <span class="go">→</span></a>
 <div class="soon"><span class="em">🔒</span><span>Los próximos temas aparecerán aquí cuando lleguen sus apuntes.</span></div>
 </div>
+<p class="sect">Para todos los temas</p>
+<div class="pick" style="margin-top:0">
+<a class="unitcard gen" id="general" href="elements-quest.html" data-p="el_best" data-n="1">
+<span class="em">⚛️</span>
+<div><span class="k">Tabla periódica · sirve en todos los temas</span><b>Element Quest</b><span class="d">Símbolos y nombres de 37 elementos de la tabla periódica.</span>
+<div class="chips"><span>🎮 1 juego</span><span class="prog"></span></div></div>
+<span class="go">→</span></a>
+</div>
+
 </div>
 <script>
 // Cuenta los juegos ya jugados en este dispositivo

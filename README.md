@@ -16,7 +16,7 @@ estilos.css                 Estilos comunes de todos los menús
 1-eso/
   index.html                Menú de asignaturas de 1º ESO
   biologia-geologia/        index.html = elegir tema → unit-2-atmosphere.html / unit-1-geosphere.html
-                            Unit 2: atmosphere (quest, 6 section games, 2 exams) · Unit 1: geosphere, mineral, rocks, elements
+                            Unit 2: atmosphere (quest, 6 section games, 2 exams) · Unit 1: geosphere, mineral, rocks · General (all units): elements
   lengua/                   tildes-quest.html
   ingles/                   verb-quest.html
   educacion-fisica/         skeleton-quest.html
