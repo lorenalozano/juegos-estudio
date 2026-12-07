@@ -120,6 +120,21 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .guess{font-family:var(--display);font-size:40px;font-weight:800;text-align:center}
 input[type=range]{width:100%;accent-color:var(--accent)}
 .scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.tlcard{position:sticky;top:0;z-index:3;background:var(--surface);padding-bottom:6px}
+.tlcard .big-card{font-size:clamp(17px,4.6vw,24px);padding:12px 14px;line-height:1.3}
+.tlkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;font-weight:700}
+.tlkey span{display:flex;align-items:center;gap:6px}.tlkey i{width:22px;height:8px;border-radius:4px;background:var(--band)}
+.tl{display:flex;flex-direction:column}
+.tlend{font-family:var(--mono);font-size:12px;color:var(--muted);padding:4px 0 4px 64px}
+.tlr{display:grid;grid-template-columns:58px 22px 1fr;align-items:stretch;min-height:48px}
+.tld{align-self:center;font-family:var(--mono);font-size:11px;font-weight:700;text-align:right;padding-right:6px}
+.tlx{position:relative;width:8px;justify-self:center;background:var(--band)}
+.tlx::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--band);transform:translate(-50%,-50%)}
+.a1{--band:#d9534f}.a2{--band:#9a9a9a}.a3{--band:#3b82c4}
+.tls{align-self:center;margin:4px 0 4px 8px;min-height:40px;padding:6px 12px;border:2px dashed var(--line);border-radius:10px;background:transparent;font:inherit;font-size:14.5px;line-height:1.3;text-align:left;color:var(--muted);cursor:pointer}
+.tls:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.tls.ok{border-style:solid;border-color:var(--ok);color:inherit;background:color-mix(in srgb,var(--ok) 10%,var(--surface));cursor:default}
+.tls.late{border-style:solid;border-color:var(--warm);color:inherit;background:color-mix(in srgb,var(--warm) 10%,var(--surface));cursor:default}
 </style>
 </head>
 <body>
@@ -296,6 +311,39 @@ function sliderStep(){
     feedback(pts>=2,`+${pts} points. The answer is <b>${it.show}%</b>. ${it.w}`,sliderStep,pts===3?'Spot on!':'Close!');
   };
   TIMER.start(25,()=>{const c=document.getElementById('chk');if(c)c.click()});
+}
+/* ---- Timeline: place each event on a vertical line from 4,500 million years ago to today ---- */
+CUSTOM.line=function(M){G.qs=shuffle(M.events.map((e,i)=>i));G.max=G.qs.length;G.busy=false;lineRender()};
+function lineRender(){
+  const M=G.M;
+  app.innerHTML=header(true)+`<div id="lh"></div><div class="panel pop"><div class="tlcard"><span class="tag">Where does it go on the timeline?</span><div class="big-card" id="ev"></div></div>
+  <div class="tlkey">${M.bands.map((b,i)=>`<span class="a${i+1}"><i></i>${b}</span>`).join('')}</div>
+  <div class="tl"><div class="tlend">⬆ ${M.top}</div>${M.events.map((e,i)=>`<div class="tlr a${e.a}"><span class="tld">${e.d||''}</span><span class="tlx"></span><button class="tls" data-i="${i}" aria-label="Place ${i+1}">${i+1}</button></div>`).join('')}<div class="tlend">⬇ ${M.bottom}</div></div><div id="fb"></div></div>`;
+  bindHome();
+  app.querySelectorAll('.tls').forEach(b=>b.onclick=()=>linePick(+b.dataset.i,b));
+  lineStep();
+}
+function lineStep(){
+  const M=G.M,e=M.events[G.qs[G.i]];G.miss=false;G.busy=false;
+  document.getElementById('lh').innerHTML=hud(G.i,G.qs.length,'Event');
+  const ev=document.getElementById('ev');ev.innerHTML=`<span style="font-size:30px">${e.icon}</span> ${e.t}`;ev.classList.remove('pop');void ev.offsetWidth;ev.classList.add('pop');
+  TIMER.start(M.time||15,()=>linePlace(true));
+}
+function linePick(i,b){
+  if(G.busy||b.disabled)return;
+  if(i===G.qs[G.i]){linePlace(false);return}
+  G.miss=true;G.streak=0;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450);
+}
+function linePlace(timeout){
+  stopT();G.busy=true;
+  const M=G.M,k=G.qs[G.i],e=M.events[k],slot=app.querySelector(`.tls[data-i="${k}"]`),bad=timeout||G.miss;
+  slot.innerHTML=`${e.icon} ${e.t}`;slot.disabled=true;slot.classList.add(bad?'late':'ok');
+  if(bad){G.streak=0;G.review.push(`${e.icon} <b>${e.t}</b> → ${e.when}`)}else{G.score++;G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak)}
+  if(timeout)document.getElementById('ev').innerHTML+=`<div class="why bad" style="margin-top:8px"><b>⏱ Time's up!</b> It goes ${e.when}.</div>`;
+  slot.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(G.i+1<G.qs.length)setTimeout(()=>{G.i++;lineStep()},timeout?1800:bad?900:550);
+  else{document.getElementById('lh').innerHTML=hud(G.qs.length-1,G.qs.length,'Event');document.querySelector('.tlcard').remove();
+    feedback(G.score>=G.qs.length*.7,`${G.score} of ${G.qs.length} events placed at the first try. ${M.note||''}`,()=>{},G.score===G.qs.length?'Perfect timeline!':'Well done!')}
 }
 
 home();
