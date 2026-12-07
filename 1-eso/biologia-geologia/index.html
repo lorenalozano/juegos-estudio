@@ -6,30 +6,108 @@
 <title>Juegos de estudio · 1º ESO · Biology</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <link rel="stylesheet" href="../../estilos.css">
+<style>
+/* Estilos propios del menú de Biology */
+:root{--u2:#2d5fb3;--u2s:#e3ecf8;--u1:#9a5a2b;--u1s:#f3e9df;--ok:#1f8a4c}
+@media (prefers-color-scheme:dark){:root{--u2:#7aa5ee;--u2s:#1c2a40;--u1:#e0a273;--u1s:#33261c;--ok:#3dbb72}}
+.wrap{max-width:760px;gap:12px}
+.lead{margin-bottom:2px}
+.units{position:sticky;top:0;z-index:5;display:flex;flex-wrap:nowrap;gap:8px;scrollbar-width:none;padding:10px 0;background:var(--bg);overflow-x:auto}
+.units a{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:inherit;text-decoration:none;font-weight:700;font-size:14px}
+.units a .d{width:10px;height:10px;border-radius:50%}
+.unit{scroll-margin-top:72px;display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.hero{border-radius:18px;padding:20px;display:flex;gap:16px;align-items:center;background:var(--us);border:1px solid var(--line)}
+.hero .big{font-size:44px;line-height:1}
+.hero h2{border:0;margin:0;padding:0;color:var(--uc);font-size:22px}
+.hero p{margin-top:4px;font-size:14.5px}
+.u2{--uc:var(--u2);--us:var(--u2s)}
+.u1{--uc:var(--u1);--us:var(--u1s)}
+.label{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;transition:transform .12s,border-color .12s}
+.tile:hover{border-color:var(--uc);transform:translateY(-2px)}
+.tile:focus-visible{outline:3px solid var(--uc);outline-offset:2px}
+.tile .top{display:flex;align-items:center;gap:10px}
+.tile .ic{font-size:28px;line-height:1;width:44px;height:44px;border-radius:12px;background:var(--us);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tile .n{font-size:11.5px;font-weight:700;color:var(--uc);text-transform:uppercase;letter-spacing:.05em}
+.tile b{font-family:"Unbounded",system-ui,sans-serif;font-size:15.5px;line-height:1.25}
+.tile span.d{color:var(--muted);font-size:14px;line-height:1.4}
+.tile.main{flex-direction:row;align-items:center;gap:16px;padding:18px;border:2px solid var(--uc)}
+.tile.main .ic{width:60px;height:60px;font-size:36px}
+.tile.main b{font-size:19px}
+.tile.main .go{margin-left:auto;font-size:22px;color:var(--uc)}
+.tile.exam{border-style:dashed;border-width:1.5px}
+.badge{order:5;align-self:flex-start;margin-top:2px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--ok) 15%,var(--surface));color:var(--ok);display:none}
+.badge.on{display:inline-block}
+.tile.main .badge{position:static;margin-top:4px;align-self:flex-start}
+.tip{font-size:13.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+@media (max-width:480px){.units a{padding:7px 11px;font-size:13px}.hero{padding:16px}.hero .big{font-size:36px}.tile.main{padding:14px}.tile.main .go{display:none}}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
 <a class="back" href="../">← 1º ESO</a>
-<h1>Biology</h1>
-<p>1º ESO</p>
-<h2>Unit 2 · Atmosphere</h2>
-<h3>Repaso de todo el tema</h3>
-<a class="card" href="atmosphere-quest.html"><i>Unit 2 · repaso completo</i><b>Atmosphere Quest</b><span>Capas, historia de la atmósfera, composición del aire, funciones, efecto invernadero, calentamiento global y contaminación.</span></a>
-<h3>Un juego por apartado</h3>
-<a class="card" href="sky-layers.html"><i>Apartado 1 · capas</i><b>Sky Layers</b><span>Ordena las capas y sus límites, ¿sube o baja la temperatura?, qué hay en cada capa y altitudes.</span></a>
-<a class="card" href="time-machine.html"><i>Apartado 2 · historia</i><b>Atmosphere Time Machine</b><span>Línea del tiempo, las tres atmósferas, de dónde vienen y a qué planetas se parecen.</span></a>
-<a class="card" href="air-mixer.html"><i>Apartado 3 · composición del aire</i><b>Air Mixer</b><span>Adivina los porcentajes con un deslizador, ordena los gases y para qué sirve cada uno.</span></a>
-<a class="card" href="atmosphere-shield.html"><i>Apartado 4 · funciones</i><b>Atmosphere Shield</b><span>Juego arcade: ¿en qué capa se frena cada radiación o meteoroide? Y las cuatro funciones de la atmósfera.</span></a>
-<a class="card" href="greenhouse-lab.html"><i>Apartado 5 · efecto invernadero y calentamiento global</i><b>Greenhouse Lab</b><span>¿Es gas de efecto invernadero? Cuenta los átomos. El efecto invernadero paso a paso y mitos o realidades.</span></a>
-<a class="card" href="clean-air-patrol.html"><i>Apartado 6 · contaminación</i><b>Clean Air Patrol</b><span>Contaminantes y sus efectos, sólido o gas, qué contamina y cómo se forma la lluvia ácida.</span></a>
-<h3>Exámenes de práctica</h3>
-<a class="card" href="atmosphere-exam-2.html"><i>Unit 2 · examen 2 · estilo del profesor</i><b>Atmosphere Exam 2</b><span>Examen interactivo con el formato de los exámenes reales: 5 ejercicios de 2 puntos y 3 extras. Corrección automática.</span></a>
-<a class="card" href="atmosphere-exam.html"><i>Unit 2 · examen 1</i><b>Atmosphere Exam</b><span>Examen interactivo del tema 2 con corrección automática y respuestas modelo.</span></a>
-<h2>Unit 1 · Geosphere</h2>
-<a class="card" href="geosphere-quest.html"><i>Unit 1 · repaso completo</i><b>Geosphere Quest</b><span>Capas de la Tierra, átomos y moléculas, propiedades de los minerales, escala de Mohs, rocas y ciclo de las rocas, usos y extracción.</span></a>
-<a class="card" href="mineral-quest.html"><i>20 minerales</i><b>Mineral Quest</b><span>Reconoce cada mineral por su foto y su nombre en inglés y español.</span></a>
-<a class="card" href="rocks-quest.html"><i>15 rocas</i><b>Rock Quest</b><span>Reconoce cada roca por su foto, su nombre en inglés y español, y su tipo: ígnea, sedimentaria o metamórfica.</span></a>
-<a class="card" href="elements-quest.html"><i>37 elementos</i><b>Element Quest</b><span>Símbolos y nombres de los elementos marcados de la tabla periódica.</span></a>
+<h1>Biology &amp; Geology</h1>
+<p class="lead">1º ESO · Elige un tema. Empieza por el repaso completo y después practica cada apartado.</p>
+
+<nav class="units" aria-label="Temas">
+<a href="#unit2" style="color:var(--u2)"><span class="d" style="background:var(--u2)"></span>Unit 2 · Atmosphere</a>
+<a href="#unit1" style="color:var(--u1)"><span class="d" style="background:var(--u1)"></span>Unit 1 · Geosphere</a>
+</nav>
+
+<section class="unit u2" id="unit2">
+<div class="hero"><div class="big">🌍</div><div><h2>Unit 2 · Atmosphere</h2><p>Capas, historia de la atmósfera, composición del aire, funciones, efecto invernadero y contaminación.</p></div></div>
+
+<p class="label">1 · Empieza aquí</p>
+<a class="tile main" href="atmosphere-quest.html" data-k="aq-best-"><span class="ic">☁️</span><div><span class="n">Repaso de todo el tema</span><br><b>Atmosphere Quest</b><br><span class="d">68 preguntas, mapa de capas, clasificar y modo examen.</span><span class="badge"></span></div><span class="go">→</span></a>
+
+<p class="label">2 · Practica cada apartado</p>
+<div class="grid">
+<a class="tile" href="sky-layers.html" data-k="sl-best-" data-m="5"><span class="badge"></span><div class="top"><span class="ic">🌤️</span><span class="n">Apartado 1 · Capas</span></div><b>Sky Layers</b><span class="d">Ordena las capas y sus límites. ¿Sube o baja la temperatura?</span></a>
+<a class="tile" href="time-machine.html" data-k="tm-best-" data-m="4"><span class="badge"></span><div class="top"><span class="ic">⏳</span><span class="n">Apartado 2 · Historia</span></div><b>Time Machine</b><span class="d">Las tres atmósferas y la línea del tiempo de la Tierra.</span></a>
+<a class="tile" href="air-mixer.html" data-k="am-best-" data-m="5"><span class="badge"></span><div class="top"><span class="ic">🫧</span><span class="n">Apartado 3 · Composición</span></div><b>Air Mixer</b><span class="d">Adivina los porcentajes de cada gas del aire.</span></a>
+<a class="tile" href="atmosphere-shield.html" data-k="as-best-" data-m="5"><span class="badge"></span><div class="top"><span class="ic">🛡️</span><span class="n">Apartado 4 · Funciones</span></div><b>Atmosphere Shield</b><span class="d">Arcade: ¿en qué capa se frena cada rayo o meteoroide?</span></a>
+<a class="tile" href="greenhouse-lab.html" data-k="gl-best-" data-m="5"><span class="badge"></span><div class="top"><span class="ic">🌡️</span><span class="n">Apartado 5 · Invernadero</span></div><b>Greenhouse Lab</b><span class="d">Efecto invernadero y calentamiento global paso a paso.</span></a>
+<a class="tile" href="clean-air-patrol.html" data-k="ca-best-" data-m="5"><span class="badge"></span><div class="top"><span class="ic">😷</span><span class="n">Apartado 6 · Contaminación</span></div><b>Clean Air Patrol</b><span class="d">Contaminantes, sus efectos y la lluvia ácida.</span></a>
 </div>
+
+<p class="label">3 · Ponte a prueba</p>
+<div class="grid">
+<a class="tile exam" href="atmosphere-exam-2.html" data-e="atm-exam2-ans"><span class="badge"></span><div class="top"><span class="ic">📝</span><span class="n">Estilo del profesor · 10 puntos</span></div><b>Atmosphere Exam 2</b><span class="d">Mismo formato que los exámenes reales: 5 ejercicios de 2 puntos y 3 extras.</span></a>
+<a class="tile exam" href="atmosphere-exam.html" data-e="atm-exam-ans"><span class="badge"></span><div class="top"><span class="ic">📝</span><span class="n">Examen de práctica · 12,5 puntos</span></div><b>Atmosphere Exam 1</b><span class="d">Diagrama, verdadero o falso, crucigrama, lectura y composición del aire.</span></a>
+</div>
+<p class="tip">Los exámenes se corrigen solos al pulsar <b>Correct my exam</b>. Las respuestas se guardan en este dispositivo, así que puedes dejarlo a medias y seguir después.</p>
+</section>
+
+<section class="unit u1" id="unit1">
+<div class="hero"><div class="big">🪨</div><div><h2>Unit 1 · Geosphere</h2><p>Capas de la Tierra, átomos y moléculas, minerales, rocas y ciclo de las rocas.</p></div></div>
+
+<p class="label">Repaso de todo el tema</p>
+<a class="tile main" href="geosphere-quest.html" data-k="gq-best"><span class="ic">🌋</span><div><span class="n">Repaso completo</span><br><b>Geosphere Quest</b><br><span class="d">Capas de la Tierra, Mohs, rocas, usos y extracción.</span><span class="badge"></span></div><span class="go">→</span></a>
+
+<p class="label">Reconocer y memorizar</p>
+<div class="grid">
+<a class="tile" href="mineral-quest.html"><div class="top"><span class="ic">💎</span><span class="n">20 minerales</span></div><b>Mineral Quest</b><span class="d">Reconoce cada mineral por su foto y su nombre en inglés y español.</span></a>
+<a class="tile" href="rocks-quest.html" data-k="rq-best"><span class="badge"></span><div class="top"><span class="ic">🪨</span><span class="n">15 rocas</span></div><b>Rock Quest</b><span class="d">Foto, nombre y tipo: ígnea, sedimentaria o metamórfica.</span></a>
+<a class="tile" href="elements-quest.html"><div class="top"><span class="ic">⚛️</span><span class="n">37 elementos</span></div><b>Element Quest</b><span class="d">Símbolos y nombres de los elementos de la tabla periódica.</span></a>
+</div>
+</section>
+</div>
+<script>
+// Marca los juegos ya jugados en este dispositivo (los juegos guardan su mejor puntuación en localStorage).
+(function(){
+  let keys=[];
+  try{for(let i=0;i<localStorage.length;i++)keys.push(localStorage.key(i))}catch(e){return}
+  document.querySelectorAll('[data-k]').forEach(a=>{
+    const b=a.querySelector('.badge');if(!b)return;
+    const n=keys.filter(k=>k.startsWith(a.dataset.k)).length;if(!n)return;
+    b.textContent=a.dataset.m?`✓ ${Math.min(n,+a.dataset.m)}/${a.dataset.m} modos`:'✓ Jugado';b.classList.add('on');
+  });
+  document.querySelectorAll('[data-e]').forEach(a=>{
+    if(keys.includes(a.dataset.e)){const b=a.querySelector('.badge');b.textContent='En curso';b.classList.add('on')}
+  });
+})();
+</script>
 </body>
 </html>
