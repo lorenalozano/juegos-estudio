@@ -15,7 +15,7 @@ estilos.css                 Estilos comunes de todos los menús
   ciencias-naturales/       cuerpo-quest.html
 1-eso/
   index.html                Menú de asignaturas de 1º ESO
-  biologia-geologia/        atmosphere (quest + exam), geosphere, mineral, rocks, elements
+  biologia-geologia/        atmosphere (quest, 6 section games, 2 exams), geosphere, mineral, rocks, elements
   lengua/                   tildes-quest.html
   ingles/                   verb-quest.html
   educacion-fisica/         skeleton-quest.html

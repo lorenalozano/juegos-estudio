@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atmosphere Exam 2 1º ESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#eaf0f6; --surface:#fff; --ink:#1d2430; --muted:#5b6575; --line:#d3dbe6;
+  --ok:#1f8a4c; --bad:#c23b2c; --accent:#2d5fb3; --key:#b3261e;
+  --display:"Unbounded",system-ui,sans-serif; --body:"Atkinson Hyperlegible",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161f; --surface:#1b2230; --ink:#e8edf5; --muted:#a3adbd; --line:#2f3a4d; --ok:#3dbb72; --bad:#e25c4c; --accent:#6f9be6; --key:#ff8a7a; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161f; --surface:#1b2230; --ink:#e8edf5; --muted:#a3adbd; --line:#2f3a4d; --ok:#3dbb72; --bad:#e25c4c; --accent:#6f9be6; --key:#ff8a7a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;margin:0;
+  padding:12px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:18px}
+h2{font-size:17px;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-size:26px;color:var(--accent)}
+.pts{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ghost{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;color:inherit;text-decoration:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.lead{color:var(--muted);margin:0}
+input[type=text],textarea,select{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;width:100%}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+@media (max-width:560px){.g2{grid-template-columns:1fr}}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+label.f b{color:var(--ink)}
+.fig{max-width:520px;width:100%;margin:0 auto;display:block;background:#fff;border-radius:10px;padding:6px}
+.tf{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.tf:last-child{border:0}
+.tf input{width:24px;height:24px;flex:0 0 auto;margin-top:1px;accent-color:var(--bad)}
+.xw{display:grid;gap:2px;margin:0 auto;touch-action:manipulation}
+.xw div{position:relative;aspect-ratio:1}
+.xw input{width:100%;height:100%;padding:0;text-align:center;text-transform:uppercase;font-family:var(--mono);font-size:clamp(11px,3.2vw,18px);border-radius:3px;border:1.5px solid var(--ink);background:var(--surface)}
+.xw span{position:absolute;top:1px;left:2px;font-size:clamp(7px,1.8vw,10px);pointer-events:none;color:var(--muted)}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:14.5px}
+@media (max-width:560px){.clues{grid-template-columns:1fr}}
+.clues p{margin:0 0 5px}
+.reading{border-left:4px solid var(--accent);padding:4px 14px;font-size:15px}
+.reading p{margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+th{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.tbl{overflow-x:auto}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:14px 18px;font:inherit;font-weight:700;cursor:pointer;font-size:16px}
+.btn.sec{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.extra{border-top:1px dashed var(--line);padding-top:10px}
+.extra b.x{font-family:var(--display);color:var(--accent);margin-right:6px}
+/* grading */
+.ok{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 12%,var(--surface))!important}
+.bad{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 12%,var(--surface))!important}
+.sol{color:var(--key);font-size:14px;font-weight:700}
+.model{border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--surface));padding:8px 12px;border-radius:0 10px 10px 0;font-size:14.5px}
+.self{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted);margin-top:6px}
+.self button{font:inherit;font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.self button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sub{font-family:var(--mono);font-size:13px;color:var(--accent)}
+#result{border:2px solid var(--accent)}
+.big{font-family:var(--display);font-size:34px;font-weight:800}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const D = {"layers": [["Troposphere", ["troposphere"]], ["Stratosphere", ["stratosphere"]], ["Mesosphere", ["mesosphere"]], ["Thermosphere", ["thermosphere", "termosphere"]], ["Exosphere", ["exosphere"]]], "pauses": [["Tropopause", ["tropopause"]], ["Stratopause", ["stratopause"]], ["Mesopause", ["mesopause"]], ["Thermopause", ["thermopause", "termopause"]]], "letters": [["W", "Weather: clouds and rain", 0], ["O", "The ozone layer", 1], ["S", "Shooting stars", 2], ["A", "Auroras", 3]], "svg": "<svg viewBox=\"0 0 620 560\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, Helvetica, sans-serif\" role=\"img\" aria-label=\"Temperature of the atmosphere with altitude\"><rect x=\"250\" y=\"479.0\" width=\"350\" height=\"41.0\" fill=\"#dbe9f7\"/><rect x=\"250\" y=\"349.16666666666663\" width=\"350\" height=\"129.83333333333337\" fill=\"#c4daf1\"/><rect x=\"250\" y=\"246.66666666666669\" width=\"350\" height=\"102.49999999999994\" fill=\"#aac6e8\"/><rect x=\"250\" y=\"110.0\" width=\"350\" height=\"136.66666666666669\" fill=\"#8eaedc\"/><rect x=\"250\" y=\"28\" width=\"350\" height=\"70\" fill=\"#7088c4\" opacity=\".55\"/><path d=\"M236 104 l10 -6 l10 6\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><path d=\"M236 96 l10 -6 l10 6\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"594\" y=\"44\" text-anchor=\"end\" font-size=\"11\" fill=\"#fff\" font-style=\"italic\">from ≈ 650 km to ≈ 190,000 km<\/text><text x=\"256\" y=\"130.5\" font-size=\"11\" fill=\"#fff\" font-style=\"italic\">(the thermosphere goes up to ≈ 650 km)<\/text><line x1=\"250\" y1=\"520\" x2=\"600\" y2=\"520\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"250\" y1=\"520\" x2=\"250\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"250.0\" y1=\"520\" x2=\"250.0\" y2=\"525\" stroke=\"#222\"/><text x=\"250.0\" y=\"538\" text-anchor=\"middle\" font-size=\"11\" fill=\"#222\">-100<\/text><line x1=\"296.6666666666667\" y1=\"520\" x2=\"296.6666666666667\" y2=\"525\" stroke=\"#222\"/><text x=\"296.6666666666667\" y=\"538\" text-anchor=\"middle\" font-size=\"11\" fill=\"#222\">-80<\/text><line x1=\"366.66666666666663\" y1=\"520\" x2=\"366.66666666666663\" y2=\"525\" stroke=\"#222\"/><text x=\"366.66666666666663\" y=\"538\" text-anchor=\"middle\" font-size=\"11\" fill=\"#222\">-50<\/text><line x1=\"483.3333333333333\" y1=\"520\" x2=\"483.3333333333333\" y2=\"525\" stroke=\"#222\"/><text x=\"483.3333333333333\" y=\"538\" text-anchor=\"middle\" font-size=\"11\" fill=\"#222\">0<\/text><line x1=\"518.3333333333334\" y1=\"520\" x2=\"518.3333333333334\" y2=\"525\" stroke=\"#222\"/><text x=\"518.3333333333334\" y=\"538\" text-anchor=\"middle\" font-size=\"11\" fill=\"#222\">15<\/text><line x1=\"600.0\" y1=\"520\" x2=\"600.0\" y2=\"525\" stroke=\"#222\"/><text x=\"600.0\" y=\"538\" text-anchor=\"middle\" font-size=\"11\" fill=\"#222\">50<\/text><text x=\"425.0\" y=\"556\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#222\">Temperature (°C)<\/text><line x1=\"245\" y1=\"520.0\" x2=\"250\" y2=\"520.0\" stroke=\"#222\"/><text x=\"242\" y=\"524.0\" text-anchor=\"end\" font-size=\"11\" fill=\"#222\">0<\/text><line x1=\"245\" y1=\"479.0\" x2=\"250\" y2=\"479.0\" stroke=\"#222\"/><text x=\"242\" y=\"483.0\" text-anchor=\"end\" font-size=\"11\" fill=\"#222\">12<\/text><line x1=\"245\" y1=\"349.16666666666663\" x2=\"250\" y2=\"349.16666666666663\" stroke=\"#222\"/><text x=\"242\" y=\"353.16666666666663\" text-anchor=\"end\" font-size=\"11\" fill=\"#222\">50<\/text><line x1=\"245\" y1=\"246.66666666666669\" x2=\"250\" y2=\"246.66666666666669\" stroke=\"#222\"/><text x=\"242\" y=\"250.66666666666669\" text-anchor=\"end\" font-size=\"11\" fill=\"#222\">80<\/text><line x1=\"245\" y1=\"178.33333333333331\" x2=\"250\" y2=\"178.33333333333331\" stroke=\"#222\"/><text x=\"242\" y=\"182.33333333333331\" text-anchor=\"end\" font-size=\"11\" fill=\"#222\">100<\/text><line x1=\"245\" y1=\"110.0\" x2=\"250\" y2=\"110.0\" stroke=\"#222\"/><text x=\"242\" y=\"114.0\" text-anchor=\"end\" font-size=\"11\" fill=\"#222\">120<\/text><text x=\"242\" y=\"16\" text-anchor=\"end\" font-size=\"12\" font-weight=\"700\" fill=\"#222\">Altitude (km)<\/text><line x1=\"250\" y1=\"479.0\" x2=\"600\" y2=\"479.0\" stroke=\"#222\" stroke-dasharray=\"6 4\"/><line x1=\"250\" y1=\"349.16666666666663\" x2=\"600\" y2=\"349.16666666666663\" stroke=\"#222\" stroke-dasharray=\"6 4\"/><line x1=\"250\" y1=\"246.66666666666669\" x2=\"600\" y2=\"246.66666666666669\" stroke=\"#222\" stroke-dasharray=\"6 4\"/><line x1=\"250\" y1=\"98\" x2=\"600\" y2=\"98\" stroke=\"#222\" stroke-dasharray=\"6 4\"/><line x1=\"250\" y1=\"178.33333333333331\" x2=\"600\" y2=\"178.33333333333331\" stroke=\"#7a1fa2\" stroke-width=\"1.2\" stroke-dasharray=\"2 3\"/><text x=\"256\" y=\"174.33333333333331\" font-size=\"10\" fill=\"#4a1170\">Kármán line<\/text><path d=\"M518.3 520.0 L366.7 479.0 L483.3 349.2 L296.7 246.7 L390.0 178.3 L588.3 116.8\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"3\"/><path d=\"M582.3 124.8 L595.3 110.0 L592.3 126.8\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"3\"/><text x=\"597.6666666666666\" y=\"164.66666666666663\" font-size=\"10.5\" font-weight=\"700\" fill=\"#c62828\" text-anchor=\"end\">→ over 1,000 °C<\/text><rect x=\"14\" y=\"483.5\" width=\"170\" height=\"32\" rx=\"4\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"22\" y=\"504.5\" font-size=\"12\" font-weight=\"700\" fill=\"#222\">(1)<\/text><line x1=\"184\" y1=\"499.5\" x2=\"264\" y2=\"499.5\" stroke=\"#222\"/><circle cx=\"264\" cy=\"499.5\" r=\"3\" fill=\"#222\"/><rect x=\"14\" y=\"398.0833333333333\" width=\"170\" height=\"32\" rx=\"4\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"22\" y=\"419.0833333333333\" font-size=\"12\" font-weight=\"700\" fill=\"#222\">(2)<\/text><line x1=\"184\" y1=\"414.0833333333333\" x2=\"264\" y2=\"414.0833333333333\" stroke=\"#222\"/><circle cx=\"264\" cy=\"414.0833333333333\" r=\"3\" fill=\"#222\"/><rect x=\"14\" y=\"281.9166666666667\" width=\"170\" height=\"32\" rx=\"4\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"22\" y=\"302.9166666666667\" font-size=\"12\" font-weight=\"700\" fill=\"#222\">(3)<\/text><line x1=\"184\" y1=\"297.9166666666667\" x2=\"264\" y2=\"297.9166666666667\" stroke=\"#222\"/><circle cx=\"264\" cy=\"297.9166666666667\" r=\"3\" fill=\"#222\"/><rect x=\"14\" y=\"162.33333333333331\" width=\"170\" height=\"32\" rx=\"4\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"22\" y=\"183.33333333333331\" font-size=\"12\" font-weight=\"700\" fill=\"#222\">(4)<\/text><line x1=\"184\" y1=\"178.33333333333331\" x2=\"264\" y2=\"178.33333333333331\" stroke=\"#222\"/><circle cx=\"264\" cy=\"178.33333333333331\" r=\"3\" fill=\"#222\"/><rect x=\"14\" y=\"54\" width=\"170\" height=\"32\" rx=\"4\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"22\" y=\"75\" font-size=\"12\" font-weight=\"700\" fill=\"#222\">(5)<\/text><line x1=\"184\" y1=\"70\" x2=\"264\" y2=\"70\" stroke=\"#222\"/><circle cx=\"264\" cy=\"70\" r=\"3\" fill=\"#222\"/><rect x=\"492\" y=\"468.0\" width=\"104\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#222\"/><text x=\"498\" y=\"483.0\" font-size=\"11\" font-weight=\"700\" fill=\"#222\">(6)<\/text><rect x=\"492\" y=\"338.16666666666663\" width=\"104\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#222\"/><text x=\"498\" y=\"353.16666666666663\" font-size=\"11\" font-weight=\"700\" fill=\"#222\">(7)<\/text><rect x=\"492\" y=\"235.66666666666669\" width=\"104\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#222\"/><text x=\"498\" y=\"250.66666666666669\" font-size=\"11\" font-weight=\"700\" fill=\"#222\">(8)<\/text><rect x=\"492\" y=\"87\" width=\"104\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#222\"/><text x=\"498\" y=\"102\" font-size=\"11\" font-weight=\"700\" fill=\"#222\">(9)<\/text><\/svg>", "ex1extra": {"q": "The top of Mount Everest is 8,849 m high. In which layer of the atmosphere is it? Is it colder or warmer than the bottom of the mountain? Use the graph to explain why.", "a": "It is in the troposphere (below 12 km). It is colder than the bottom, because in the troposphere the temperature goes down as altitude increases (from about +15 °C at the ground to −50 °C at the tropopause)."}, "ex2": [["CO₂", {"carbon": 1, "oxygen": 2}, true], ["CH₄", {"carbon": 1, "hydrogen": 4}, true], ["N₂", {"nitrogen": 2}, false], ["O₃", {"oxygen": 3}, true], ["Ar", {"argon": 1}, false]], "ex2extra": {"q": "Venus is almost twice as far from the Sun as Mercury, but its surface (≈ 460 °C) is hotter than Mercury's. Venus has a very thick atmosphere made almost only of CO₂. How can you explain this?", "a": "CO₂ is a greenhouse gas. Venus' thick CO₂ atmosphere produces a huge greenhouse effect: it keeps the heat (infrared) close to the ground, so Venus is even hotter than Mercury, which has almost no atmosphere and loses its heat."}, "ex3": [["The Kármán line, at about 100 km, is considered the limit of space.", true, ""], ["The ozone layer is in the troposphere, where weather happens.", false, "The ozone layer is in the STRATOSPHERE."], ["The thermosphere contains the ionosphere, where auroras happen.", true, ""], ["PM10 particles are smaller than PM2.5 particles.", false, "The number is the maximum size in microns: PM10 particles are BIGGER than PM2.5."], ["The amount of water vapour in the air is variable: from 0% to 5%.", true, ""], ["The Great Oxidation Event happened about 2.5 billion years ago thanks to cyanobacteria.", true, ""], ["The second atmosphere came from the nebula and was made of H₂ and He.", false, "The second atmosphere came from VOLCANOES and was made of CO₂ and CH₄. H₂ and He from the nebula was the first one."], ["Some bacteria can take nitrogen (N₂) directly from the air.", true, ""], ["Winds help to distribute heat from the equator towards the poles.", true, ""], ["Argon (Ar) is a greenhouse gas because it is quite abundant in the air.", false, "Argon is a single atom: it cannot be a greenhouse gas (you need 3 or more atoms, or 2 different kinds of atoms)."], ["CFCs are banned because they destroy the ozone layer.", true, ""], ["Global warming is mainly caused by the CO₂ produced when we burn fossil fuels.", true, ""]], "cards": [[["Name: Fine particulate matter", "(PM2.5)", "Size: up to 2.5 µm"], "lungs", ["fossil", "traffic", "car", "diesel", "burn", "industr", "factor", "coal", "smoke", "transport", "heating", "wood", "fire", "vehicle", "truck"], "Burning fossil fuels: traffic (diesel cars), heating, industry"], [["Name: Sulphur dioxide", "(SO₂, one of the SOx)", "Smell: like rotten matches"], "acid", ["coal", "fossil", "industr", "factor", "burn", "power", "oil", "petrol", "volcan", "transport", "fuel"], "Burning coal and oil in power stations and industry"], [["Name: Carbon monoxide", "(CO)", "Colourless, no smell"], "asphyxia", ["car", "traffic", "exhaust", "burn", "combust", "fossil", "transport", "stove", "heater", "fire", "boiler", "vehicle", "engine", "fuel"], "Car exhausts and bad burning in stoves, heaters or boilers"], [["Name: Chlorofluorocarbons", "(CFCs)", "Banned in 1987"], "ozone", ["fridge", "refrigerat", "spray", "aerosol", "airconditi", "conditioner", "freezer", "cooling"], "Old fridges, air conditioners and spray cans"]], "effects": [["asphyxia", "😵", "It stops your blood from carrying oxygen. You get dizzy and can faint: asphyxia."], ["ozone", "🕳️", "It makes the ozone layer thinner, so more UVB and UVC reach the ground."], ["lungs", "🫁", "It gets deep into your lungs and can cause lung and heart disease and cancer."], ["acid", "🌧️", "It damages your lungs and mixes with water in the clouds to make acid rain."]], "ex4extra": {"q": "In winter, in a big city, there can be several days with no wind and a brownish fog over the buildings. Which pollutants could be in that fog, where do they come from, and why does the lack of wind make it worse?", "a": "Particulate matter (PM10, PM2.5), NOx, SOx and CO from traffic, heating and industry (burning fossil fuels). Wind normally moves and spreads the polluted air; without wind the pollutants stay and accumulate close to the ground, where we breathe."}, "cw": {"rows": 13, "cols": 16, "words": [{"w": "STRATOSPHERE", "r": 8, "c": 0, "d": "A", "n": 8, "clue": "Layered layer between 12 and 50 km, where the ozone layer is."}, {"w": "FOSSIL", "r": 5, "c": 0, "d": "D", "n": 6, "clue": "Burning … fuels produces most of the CO₂ that causes global warming."}, {"w": "METEOROID", "r": 2, "c": 5, "d": "D", "n": 3, "clue": "Small solid body from space that burns up in the mesosphere and we see as a shooting star."}, {"w": "EXOSPHERE", "r": 5, "c": 5, "d": "A", "n": 7, "clue": "The outermost layer. It reaches half the distance to the Moon."}, {"w": "GREENHOUSE", "r": 3, "c": 13, "d": "D", "n": 4, "clue": "The … effect keeps the Earth about 30 °C warmer."}, {"w": "OXYGEN", "r": 1, "c": 11, "d": "D", "n": 2, "clue": "Gas that makes up 21% of the air. We need it to breathe."}, {"w": "PARTICULATE", "r": 12, "c": 3, "d": "A", "n": 10, "clue": "PM stands for … matter."}, {"w": "MESOPAUSE", "r": 10, "c": 7, "d": "A", "n": 9, "clue": "Boundary at about 80 km: the coldest point of the atmosphere."}, {"w": "IONOSPHERE", "r": 0, "c": 2, "d": "D", "n": 1, "clue": "Part of the thermosphere that is full of ions."}, {"w": "INFRARED", "r": 4, "c": 15, "d": "D", "n": 5, "clue": "Radiation (IR) that the warm ground gives off. Greenhouse gases absorb it."}]}, "ex5extra": {"q": "You have to store some gases in three boxes. Group them according to the atmosphere of the Earth they are typical of, and name the boxes. The gases are: H₂, CO₂, N₂, He, CH₄, O₂.", "boxes": [["1st atmosphere (from the nebula)", ["H₂", "He"]], ["2nd atmosphere (from volcanoes)", ["CO₂", "CH₄"]], ["3rd atmosphere (made by life)", ["N₂", "O₂"]]]}, "boxes": ["1st atmosphere (from the nebula)", "2nd atmosphere (from volcanoes)", "3rd atmosphere (made by life)"], "gases5": [["H₂", 0], ["CO₂", 1], ["N₂", 2], ["He", 0], ["CH₄", 1], ["O₂", 2]]};
+const $ = s => document.querySelector(s);
+const norm = s => (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+  .replace(/[₀-₉]/g,c=>'0123456789'['₀₁₂₃₄₅₆₇₈₉'.indexOf(c)]).replace(/[^a-z0-9.,]/g,'');
+const store={get(k,d){try{const v=localStorage.getItem('atm-exam2-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('atm-exam2-'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('atm-exam2-'+k)}catch(e){}}};
+const LAYER_NAMES=D.layers.map(l=>l[0]);
+function sel(k,opts){return `<select data-k="${k}"><option value="">—</option>${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`}
+function inp(k,extra=''){return `<input type="text" data-k="${k}" spellcheck="false" autocapitalize="off" ${extra}>`}
+function sol(k){return `<span class="sol hide" data-s="${k}"></span>`}
+function open(id,q,a,isExtra){
+  return `<div class="${isExtra?'extra':''}" data-open="${id}"><label class="f"><span style="color:var(--ink)">${q}</span><textarea data-k="${id}"></textarea></label>
+  <div class="hide" data-model="${id}"><div class="model"><b>Model answer:</b> ${a}</div><div class="self">How many points do you deserve? ${[0,0.25,0.5].map(v=>`<button type="button" data-self="${id}" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</div></div></div>`;
+}
+const X=(q)=>`<b class="x">Extra</b><span class="pts">(0.5P)</span> ${q}`;
+function build(){
+  let h=`<div class="top"><div><h1>Unit 2 · The Atmosphere · Exam 2</h1><div class="lead">Biology &amp; Geology · 1º ESO · Practice exam in the style of the real exams (10 points + extras)</div></div>${/github\.io$/.test(location.hostname)?'<a class="ghost" href="./">← All games</a>':''}</div>
+  <div class="card"><label class="f"><b>Name</b><input type="text" id="name" autocomplete="name"></label>
+  <p class="lead">Answer everything and press <b>Correct my exam</b> at the end. Most answers are corrected automatically. For the open questions you will see a model answer and you give yourself the points honestly. Your answers stay on this device until you start again.</p></div>`;
+  // 1
+  h+=`<section class="card"><h2><span class="n">1</span><span>This graph shows how the <b>temperature</b> of the atmosphere changes with <b>altitude</b>. Write the names of the five <b>layers</b> (1)–(5) (0.2 each) and of their four <b>boundaries</b> (6)–(9) (0.125 each). Then choose the layer where each letter goes (0.125 each). <span class="pts">(2P)</span></span></h2><div class="fig">${D.svg}</div><div class="g2">`;
+  for(let i=1;i<=9;i++)h+=`<label class="f"><b>(${i})</b>${inp('a'+i)}${sol('a'+i)}</label>`;
+  h+=`</div><div class="g2">`;
+  D.letters.forEach((l,i)=>h+=`<label class="f"><b>${l[0]} = ${l[1]}</b>${sel('l'+i,LAYER_NAMES.map((n,j)=>[j,n]))}${sol('l'+i)}</label>`);
+  h+=`</div>`+open('x1',X(D.ex1extra.q),D.ex1extra.a,true)+`<div class="sub hide" id="s1"></div></section>`;
+  // 2
+  h+=`<section class="card"><h2><span class="n">2</span><span>For each gas, write <b>how many atoms of each type</b> it has, using <b>element names</b> (e.g. “2 atoms of hydrogen and 1 of oxygen”). Then say if it <b>can be a greenhouse gas</b>. (0.25 + 0.15 each) <span class="pts">(2P)</span></span></h2>`;
+  D.ex2.forEach((g,i)=>h+=`<div class="g2" style="grid-template-columns:2fr 1fr;align-items:end"><label class="f"><b style="font-size:20px">${g[0]}</b>${inp('g'+i)}${sol('g'+i)}</label><label class="f"><b>Greenhouse gas?</b>${sel('h'+i,[['yes','YES'],['no','NO']])}${sol('h'+i)}</label></div>`);
+  h+=open('x2',X(D.ex2extra.q),D.ex2extra.a,true)+`<div class="sub hide" id="s2"></div></section>`;
+  // 3
+  h+=`<section class="card"><h2><span class="n">3</span><span>Among these 12 statements there are 4 false ones. Tick the false ones. Each false statement ticked: +0.5. Each true statement ticked: −0.25. <span class="pts">(2P)</span></span></h2><div>`;
+  D.ex3.forEach((s,i)=>h+=`<label class="tf" data-tf="${i}"><input type="checkbox" data-k="t${i}"><span>${s[0]}<span class="sol hide" data-s="t${i}" style="display:block"></span></span></label>`);
+  h+=`</div><div class="sub hide" id="s3"></div></section>`;
+  // 4
+  h+=`<section class="card"><h2><span class="n">4</span><span>Our pollution cards got messed up! <b>Link each card to its effect</b> and <b>write a source</b> for each pollutant. (0.25 + 0.25 each) <span class="pts">(2P)</span></span></h2><div class="g2">`;
+  D.effects.forEach((e,i)=>h+=`<div style="display:flex;gap:10px;align-items:center"><span style="font-size:34px">${e[1]}</span><span><b>${'ABCD'[i]}.</b> ${e[2]}</span></div>`);
+  h+=`</div>`;
+  D.cards.forEach((c,i)=>h+=`<div style="border:1.5px solid var(--line);border-radius:10px;padding:10px"><div style="margin-bottom:6px">${c[0].join('<br>')}</div><div class="g2"><label class="f"><b>Effect</b>${sel('e'+i,'ABCD'.split('').map(L=>[L,L]))}${sol('e'+i)}</label><label class="f"><b>Source</b>${inp('r'+i)}${sol('r'+i)}</label></div></div>`);
+  h+=open('x4',X(D.ex4extra.q),D.ex4extra.a,true)+`<div class="sub hide" id="s4"></div></section>`;
+  // 5
+  const cw=D.cw;
+  h+=`<section class="card"><h2><span class="n">5</span><span>Complete the crossword. <span class="pts">(2P)</span></span></h2><div class="xw" id="xw" style="grid-template-columns:repeat(${cw.cols},1fr);max-width:${cw.cols*34}px;width:100%"></div>
+  <div class="clues"><div><p><b>Across</b></p>${cw.words.filter(w=>w.d==='A').sort((a,b)=>a.n-b.n).map(w=>`<p>[${w.n}] ${w.clue}</p>`).join('')}</div><div><p><b>Down</b></p>${cw.words.filter(w=>w.d==='D').sort((a,b)=>a.n-b.n).map(w=>`<p>[${w.n}] ${w.clue}</p>`).join('')}</div></div>
+  <div class="extra"><b class="x">Extra</b><span class="pts">(0.5P)</span> ${D.ex5extra.q.replace(' and name the boxes','')} Choose the box for each gas.</div><div class="g2">`;
+  D.gases5.forEach((g,i)=>h+=`<label class="f"><b>${g[0]}</b>${sel('b'+i,D.boxes.map((b,j)=>[j,b]))}${sol('b'+i)}</label>`);
+  h+=`</div><div class="sub hide" id="s5"></div></section>
+  <div class="row"><button class="btn" id="grade" style="flex:2">Correct my exam</button><button class="btn sec" id="reset" style="flex:1">Start again</button></div><div class="card hide" id="result"></div>`;
+  $('#app').innerHTML=h;buildCrossword();restore();
+  document.addEventListener('input',e=>{if(e.target.matches('[data-k],#name'))save()});
+  document.addEventListener('change',e=>{if(e.target.matches('[data-k]'))save()});
+  $('#grade').onclick=grade;
+  $('#reset').onclick=()=>{if(confirm('Delete all your answers and start again?')){store.del('ans');location.reload()}};
+}
+let cells={};
+function buildCrossword(){
+  const cw=D.cw,grid={},nums={};
+  cw.words.forEach(w=>{for(let i=0;i<w.w.length;i++){const r=w.d==='A'?w.r:w.r+i,c=w.d==='A'?w.c+i:w.c;grid[r+','+c]=w.w[i]}nums[w.r+','+w.c]=w.n});
+  let h='';
+  for(let r=0;r<cw.rows;r++)for(let c=0;c<cw.cols;c++){const k=r+','+c;h+=grid[k]?`<div>${nums[k]?`<span>${nums[k]}</span>`:''}<input maxlength="1" data-k="xw-${r}-${c}" data-r="${r}" data-c="${c}" aria-label="Crossword row ${r+1} column ${c+1}" autocomplete="off" spellcheck="false"></div>`:'<div></div>'}
+  $('#xw').innerHTML=h;let dir='A';
+  $('#xw').addEventListener('focusin',e=>{const t=e.target;if(!t.dataset.r)return;const r=+t.dataset.r,c=+t.dataset.c;const a=grid[r+','+(c-1)]||grid[r+','+(c+1)],d=grid[(r-1)+','+c]||grid[(r+1)+','+c];if(!a)dir='D';else if(!d)dir='A'});
+  $('#xw').addEventListener('input',e=>{const t=e.target;t.value=t.value.slice(-1).toUpperCase();if(!t.value)return;const r=+t.dataset.r,c=+t.dataset.c;const n=dir==='A'?$(`[data-r="${r}"][data-c="${c+1}"]`):$(`[data-r="${r+1}"][data-c="${c}"]`);if(n)n.focus()});
+  $('#xw').addEventListener('keydown',e=>{const t=e.target;if(!t.dataset.r)return;const r=+t.dataset.r,c=+t.dataset.c;const mv={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[e.key];
+    if(mv){const n=$(`[data-r="${r+mv[0]}"][data-c="${c+mv[1]}"]`);if(n){dir=mv[0]?'D':'A';n.focus();e.preventDefault()}}
+    if(e.key==='Backspace'&&!t.value){const n=dir==='A'?$(`[data-r="${r}"][data-c="${c-1}"]`):$(`[data-r="${r-1}"][data-c="${c}"]`);if(n){n.focus();n.value='';e.preventDefault();save()}}});
+  cells=grid;
+}
+function save(){const a={name:$('#name').value};document.querySelectorAll('[data-k]').forEach(el=>a[el.dataset.k]=el.type==='checkbox'?el.checked:el.value);store.set('ans',a)}
+function restore(){const a=store.get('ans',null);if(!a)return;$('#name').value=a.name||'';document.querySelectorAll('[data-k]').forEach(el=>{const v=a[el.dataset.k];if(v==null)return;if(el.type==='checkbox')el.checked=v;else el.value=v})}
+const val=k=>{const el=$(`[data-k="${k}"]`);return el?(el.type==='checkbox'?el.checked:el.value):''};
+function mark(k,ok,s){const el=$(`[data-k="${k}"]`);el.classList.remove('ok','bad');el.classList.add(ok?'ok':'bad');const x=$(`[data-s="${k}"]`);if(x){x.textContent=ok?'':'✔ '+s;x.classList.toggle('hide',ok)}}
+// "2 atoms of hydrogen and 1 of oxygen" → {hydrogen:2, oxygen:1}
+const NUMW={one:1,two:2,three:3,four:4,five:5,a:1,an:1,un:1,uno:1,dos:2,tres:3,cuatro:4};
+const ELEM={carbon:'carbon',carbono:'carbon',oxygen:'oxygen',oxigen:'oxygen',oxigeno:'oxygen',oxygene:'oxygen',hydrogen:'hydrogen',hidrogen:'hydrogen',hidrogeno:'hydrogen',hydrogene:'hydrogen',nitrogen:'nitrogen',nitrogeno:'nitrogen',nitrogene:'nitrogen',argon:'argon',argonn:'argon'};
+function parseAtoms(t){
+  t=(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');const out={};
+  const re=/(\d+|one|two|three|four|five|an|a|un|uno|dos|tres|cuatro)\s*(?:atoms?|atomos?)?\s*(?:of|de)?\s*([a-z]+)/g;let m;
+  while((m=re.exec(t))){const n=/\d/.test(m[1])?+m[1]:NUMW[m[1]];const e=ELEM[m[2]];if(e&&n)out[e]=(out[e]||0)+n}
+  return out;
+}
+const sameAtoms=(a,b)=>Object.keys(a).length===Object.keys(b).length&&Object.keys(b).every(k=>a[k]===b[k]);
+const self={};
+function grade(){
+  const S={};const f=x=>(Math.round(x*1000)/1000).toString();
+  // 1
+  let s=0;
+  D.layers.forEach((l,i)=>{const v=norm(val('a'+(i+1)));const ok=!!v&&l[1].some(a=>v.includes(a));if(ok)s+=0.2;mark('a'+(i+1),ok,l[0])});
+  D.pauses.forEach((l,i)=>{const v=norm(val('a'+(i+6)));const ok=!!v&&l[1].some(a=>v.includes(a));if(ok)s+=0.125;mark('a'+(i+6),ok,l[0])});
+  D.letters.forEach((l,i)=>{const ok=val('l'+i)!==''&&+val('l'+i)===l[2];if(ok)s+=0.125;mark('l'+i,ok,LAYER_NAMES[l[2]])});
+  S[1]=s;
+  // 2
+  s=0;D.ex2.forEach((g,i)=>{const ok=sameAtoms(parseAtoms(val('g'+i)),g[1]);if(ok)s+=0.25;mark('g'+i,ok,Object.entries(g[1]).map(([k,v])=>`${v} atom${v>1?'s':''} of ${k}`).join(', '));
+    const okh=val('h'+i)===(g[2]?'yes':'no');if(okh)s+=0.15;mark('h'+i,okh,g[2]?'YES':'NO')});
+  S[2]=s;
+  // 3
+  s=0;D.ex3.forEach((st,i)=>{const t=val('t'+i);const row=$(`[data-tf="${i}"]`),x=$(`[data-s="t${i}"]`);if(!st[1]&&t)s+=0.5;if(st[1]&&t)s-=0.25;
+    row.querySelector('input').classList.toggle('bad',(!st[1])!==t);x.classList.toggle('hide',st[1]&&!t);
+    x.textContent=!st[1]?(t?'✔ False — ':'✘ This one was FALSE — ')+st[2]:(t?'✘ This one was TRUE.':'');x.style.color=(!st[1]&&t)?'var(--ok)':'var(--key)'});
+  S[3]=Math.max(0,s);
+  // 4
+  s=0;D.cards.forEach((c,i)=>{const L='ABCD'[D.effects.findIndex(e=>e[0]===c[1])];const ok=val('e'+i)===L;if(ok)s+=0.25;mark('e'+i,ok,L);
+    const v=norm(val('r'+i));const okr=!!v&&c[2].some(k=>v.includes(k));if(okr)s+=0.25;mark('r'+i,okr,c[3])});
+  S[4]=s;
+  // 5
+  s=0;const per=2/D.cw.words.length;
+  D.cw.words.forEach(w=>{let ok=true;for(let i=0;i<w.w.length;i++){const r=w.d==='A'?w.r:w.r+i,c=w.d==='A'?w.c+i:w.c;if((val(`xw-${r}-${c}`)||'').toUpperCase()!==w.w[i])ok=false}if(ok)s+=per});
+  Object.keys(cells).forEach(k=>{const [r,c]=k.split(',');const el=$(`[data-k="xw-${r}-${c}"]`);const ok=(el.value||'').toUpperCase()===cells[k];el.classList.remove('ok','bad');el.classList.add(ok?'ok':'bad');if(!ok)el.placeholder=cells[k]});
+  S[5]=s;
+  let b=0;D.gases5.forEach((g,i)=>{const ok=val('b'+i)!==''&&+val('b'+i)===g[1];if(ok)b++;mark('b'+i,ok,D.boxes[g[1]])});
+  self.auto5=Math.round(0.5*b/D.gases5.length*100)/100;
+  document.querySelectorAll('[data-model]').forEach(m=>m.classList.remove('hide'));
+  document.querySelectorAll('[data-self]').forEach(x=>x.onclick=()=>{self[x.dataset.self]=+x.dataset.v;document.querySelectorAll(`[data-self="${x.dataset.self}"]`).forEach(y=>y.setAttribute('aria-pressed',y===x));total(S)});
+  total(S);$('#result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function total(S){
+  const f=x=>(Math.round(x*100)/100).toString();
+  const extras=(self.x1||0)+(self.x2||0)+(self.x4||0)+(self.auto5||0);
+  const pending=['x1','x2','x4'].filter(k=>self[k]==null).length;
+  const base=S[1]+S[2]+S[3]+S[4]+S[5];
+  [1,2,3,4,5].forEach(i=>{const el=$('#s'+i);el.classList.remove('hide');el.textContent=`Exercise ${i}: ${f(S[i])} / 2`+(i===5?` · Extra: ${f(self.auto5)} / 0.5`:'')});
+  const mark10=Math.min(10,base+extras);
+  $('#result').classList.remove('hide');
+  $('#result').innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><div><div class="lead">${$('#name').value||'Your result'}</div><div class="big">${mark10.toFixed(2).replace(/\.?0+$/,'')} / 10</div></div></div>
+  <div class="lead">Ex.1 ${f(S[1])} · Ex.2 ${f(S[2])} · Ex.3 ${f(S[3])} · Ex.4 ${f(S[4])} · Ex.5 ${f(S[5])} · Extras ${f(extras)}${pending?` — <b>${pending} extra answer(s) still to self-mark</b>`:''}</div>`;
+}
+build();
+
+</script>
+</body>
+</html>

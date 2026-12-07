@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atmosphere Time Machine 1º ESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#eaf0f6; --surface:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d3dbe6;
+  --ok:#1f8a4c; --bad:#c23b2c; --accent:#2d5fb3; --warm:#c2410c;
+  --l1:#cfe3f5; --l2:#a9cbee; --l3:#86ace0; --l4:#6886cc; --l5:#4a5fa8;
+  --display:"Unbounded",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161f; --surface:#1b2230; --ink:#e8edf5; --muted:#a3adbd; --line:#2f3a4d;
+  --ok:#3dbb72; --bad:#e25c4c; --accent:#6f9be6; --warm:#f08a4b;
+  --l1:#3c5f86; --l2:#344f78; --l3:#2d4269; --l4:#28375b; --l5:#202b4b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161f; --surface:#1b2230; --ink:#e8edf5; --muted:#a3adbd; --line:#2f3a4d;
+  --ok:#3dbb72; --bad:#e25c4c; --accent:#6f9be6; --warm:#f08a4b;
+  --l1:#3c5f86; --l2:#344f78; --l3:#2d4269; --l4:#28375b; --l5:#202b4b; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 28px;
+  -webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-family:var(--display);font-weight:800;font-size:18px}
+.brand small{display:block;font-family:var(--body);font-weight:400;font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.ghost{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;color:inherit;text-decoration:none;white-space:nowrap}
+.lead{color:var(--muted);margin:0;line-height:1.5}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.modes{grid-template-columns:1fr}}
+.mode{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:100px;transition:transform .12s}
+.mode:active{transform:scale(.97)}
+.mode b{font-family:var(--display);font-size:15px}
+.mode span{font-size:13.5px;color:var(--muted);line-height:1.4}
+.mode i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{padding:7px 11px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--surface)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.hud{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>div{height:100%;background:var(--accent);transition:width .3s}
+.q{font-family:var(--display);font-size:19px;line-height:1.35;font-weight:700}
+.tag{font-family:var(--mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.opts{display:grid;gap:8px}
+.opt{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:13px 14px;text-align:left;font-size:16px;line-height:1.35;display:flex;gap:10px;align-items:center}
+.opt .k{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 6px;flex:0 0 auto}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.opt:disabled{cursor:default}
+.why{border-left:4px solid var(--accent);padding:8px 12px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-radius:0 10px 10px 0;line-height:1.45}
+.why.bad{border-color:var(--bad)}
+.why.ok{border-color:var(--ok)}
+.btn{background:var(--accent);color:#fff;border-radius:12px;padding:13px 18px;font-weight:700;font-size:16px;text-align:center}
+.btn.sec{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.big{font-family:var(--display);font-size:44px;font-weight:800;text-align:center}
+.center{text-align:center}
+.sky{width:100%;max-width:460px;margin:0 auto;display:block}
+.sky .band{cursor:pointer;transition:filter .15s}
+.sky .band:hover{filter:brightness(1.08)}
+.sky .band.hit{stroke:var(--ok);stroke-width:5}
+.sky .band.miss{stroke:var(--bad);stroke-width:5}
+.sky .band.glow{stroke:#ffd23f;stroke-width:5}
+.sky text{fill:var(--ink);font-family:var(--body)}
+.sky .lbl{font-family:var(--display);font-size:15px;font-weight:700;fill:#1d2430}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.big-card{font-family:var(--display);font-size:24px;text-align:center;padding:18px;border:2px dashed var(--line);border-radius:14px;background:var(--surface)}
+.list{margin:0;padding-left:18px;line-height:1.5;color:var(--muted);font-size:14px}
+.streak{color:var(--warm)}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.pop{animation:pop .25s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.brand .ico{margin-right:6px}
+.ph{font-family:var(--display);font-size:14px}
+.bin{justify-content:center;text-align:center}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.tile{padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;font-size:15px;line-height:1.3;text-align:left;color:inherit;cursor:pointer}
+.tile.used{opacity:.3}
+.tile.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.tile.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface));opacity:.75}
+.seq{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:6px;min-height:8px}
+.seq li{padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--ok) 12%,var(--surface));border:1.5px solid var(--ok)}
+.seq li.late{background:color-mix(in srgb,var(--warm) 12%,var(--surface));border-color:var(--warm)}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s;border-color:var(--bad)!important}
+.sky2{position:relative;height:330px;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.sky2 .b{display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:12px;font-weight:700;color:#1d2430}
+.sky2 .exo{flex:2;background:var(--l5);color:#fff}.sky2 .thermo{flex:3;background:var(--l4);color:#fff}.sky2 .meso{flex:2;background:var(--l3)}
+.sky2 .strato{flex:2;background:var(--l2)}.sky2 .tropo{flex:2;background:var(--l1)}.sky2 .ground{flex:1;background:#8a6b4a;color:#fff}
+.threat{position:absolute;left:12px;top:0;display:flex;align-items:center;gap:6px;background:var(--surface);border:2px solid var(--ink);border-radius:999px;padding:4px 12px 4px 6px;transform:translateY(-50%);animation:fall linear forwards;transition:top .5s;box-shadow:0 3px 10px rgb(0 0 0 / .2)}
+.threat span{font-size:24px}
+.threat.blocked{border-color:var(--ok)}.threat.missed{border-color:var(--bad)}
+@keyframes fall{from{top:6%}to{top:96%}}
+.guess{font-family:var(--display);font-size:40px;font-weight:800;text-align:center}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const GAME = {"key": "tm", "icon": "⏳", "title": "Atmosphere Time Machine", "sub": "Biology & Geology · 1º ESO · Unit 2 · History", "lead": "Travel 4,500 million years back in time and watch how the Earth's atmosphere changed: from the nebula, to volcanoes, to life.", "cheat": ["1st atmosphere: H₂ + He · from the nebula · transient · like Jupiter and Saturn.", "2nd atmosphere: CO₂ + CH₄ (no oxygen) · from volcanoes · long-lived · like Venus and Mars.", "3rd atmosphere: N₂ + O₂ · made by life (cyanobacteria) · Earth's only.", "Great Oxidation Event (GOE): about 2,500 million years ago."], "modes": [{"id": "timeline", "type": "order", "name": "Timeline", "tag": "3 puzzles", "desc": "Put the events in order, from the oldest to today.", "keep": true, "puzzles": [{"title": "The three atmospheres, in order", "items": ["1st: H₂ and He from the nebula", "2nd: CO₂ and CH₄ from volcanoes", "3rd: N₂ and O₂ made by life"]}, {"title": "From the oldest to today", "hint": "Tap the oldest event first.", "items": ["The Earth forms (≈ 4,500 million years ago)", "The first atmosphere (H₂, He) is lost", "Volcanoes make the second atmosphere", "Life appears", "Cyanobacteria start releasing oxygen", "Great Oxidation Event (≈ 2,500 million years ago)", "Snowball Earth", "Eukaryotes appear", "Animals and plants appear", "Today: an atmosphere of N₂ and O₂"]}, {"title": "How oxygen came to the air", "items": ["Cyanobacteria do photosynthesis", "They release oxygen into the sea and the air", "Oxygen accumulates: Great Oxidation Event", "The ozone layer forms", "Life can live on land, protected from UV"]}]}, {"id": "which", "type": "sort", "name": "Which atmosphere?", "tag": "sort", "desc": "Is it about the 1st, 2nd or 3rd atmosphere?", "prompt": "Which atmosphere?", "bins": ["1st", "2nd", "3rd"], "items": [["H₂ and He", "1st"], ["From the nebula", "1st"], ["Transient: it didn't last", "1st"], ["Like Jupiter and Saturn", "1st"], ["CO₂ and CH₄", "2nd"], ["From volcanoes", "2nd"], ["No oxygen at all", "2nd"], ["Long-lived", "2nd"], ["Like Venus and Mars", "2nd"], ["N₂ and O₂", "3rd"], ["Made by living beings", "3rd"], ["Earth's only", "3rd"], ["Cyanobacteria helped to make it", "3rd"], ["The one we breathe today", "3rd"]]}, {"id": "pairs", "type": "match", "name": "Time pairs", "tag": "match", "desc": "Match each atmosphere with its gases, origin and planets.", "sets": [{"title": "Atmosphere ↔ main gases", "pairs": [["1st atmosphere", "H₂ and He"], ["2nd atmosphere", "CO₂ and CH₄"], ["3rd atmosphere", "N₂ and O₂"]]}, {"title": "Atmosphere ↔ where it came from", "pairs": [["1st atmosphere", "The nebula"], ["2nd atmosphere", "Volcanoes"], ["3rd atmosphere", "Living beings"]]}, {"title": "Atmosphere ↔ similar to…", "pairs": [["1st atmosphere", "Jupiter and Saturn"], ["2nd atmosphere", "Venus and Mars"], ["3rd atmosphere", "Only the Earth"]]}, {"title": "Word ↔ meaning", "pairs": [["Transient", "It didn't last"], ["Long-lived", "It lasted a long time"], ["GOE", "Great Oxidation Event"], ["Oxygenic photosynthesis", "Photosynthesis that releases O₂"], ["Snowball Earth", "Earth almost covered in ice"]]}]}, {"id": "quiz", "type": "mcq", "name": "History quiz", "tag": "exam style", "desc": "Multiple-choice questions about the history of the atmosphere.", "qs": [{"q": "What was the first atmosphere made of?", "o": ["H₂ and He", "CO₂ and CH₄", "N₂ and O₂", "Only water vapour"], "w": "1st atmosphere: hydrogen and helium."}, {"q": "Where did the first atmosphere come from?", "o": ["From the nebula", "From volcanoes", "From living beings", "From the Moon"], "w": "H₂ and He came from the nebula that formed the Solar System."}, {"q": "The first atmosphere was…", "o": ["Transient: it didn't last", "Long-lived", "The same as today", "Full of oxygen"], "w": "It was transient: it didn't last."}, {"q": "The first atmosphere was similar to the atmosphere of…", "o": ["Jupiter and Saturn", "Venus and Mars", "The Moon", "Only the Earth"], "w": "Gas giants like Jupiter and Saturn are mostly hydrogen and helium."}, {"q": "What was the second atmosphere made of?", "o": ["CO₂ and CH₄ (no oxygen)", "H₂ and He", "N₂ and O₂", "Ozone only"], "w": "2nd atmosphere: CO₂ and CH₄, with no oxygen."}, {"q": "Where did the second atmosphere come from?", "o": ["Volcanoes", "The nebula", "Plants", "The Sun"], "w": "The gases came out of volcanoes. It was long-lived."}, {"q": "The second atmosphere was similar to the atmosphere of…", "o": ["Venus and Mars", "Jupiter and Saturn", "The Sun", "Only the Earth"], "w": "Venus and Mars have atmospheres of CO₂."}, {"q": "What is the third (present) atmosphere made of?", "o": ["N₂ and O₂", "CO₂ and CH₄", "H₂ and He", "Argon only"], "w": "3rd atmosphere: nitrogen and oxygen (at the beginning, very little O₂)."}, {"q": "Who made the third atmosphere?", "o": ["Living beings (life)", "Volcanoes", "The nebula", "Meteorites"], "w": "It was made by life, and only the Earth has an atmosphere like this."}, {"q": "Which living beings first released oxygen with photosynthesis?", "o": ["Cyanobacteria", "Dinosaurs", "Animals", "Fungi"], "w": "Cyanobacteria invented oxygenic photosynthesis. We still have cyanobacteria today."}, {"q": "What happened about 2.5 billion years ago?", "o": ["The Great Oxidation Event (GOE)", "The Earth was formed", "The first dinosaurs", "The first humans"], "w": "The GOE: oxygen started to accumulate in the atmosphere."}, {"q": "How old is the Earth?", "o": ["About 4.5 billion years", "About 2.5 billion years", "About 6,000 years", "About 65 million years"], "w": "The Earth formed about 4.5 billion years ago."}, {"q": "Which atmosphere exists ONLY on Earth?", "o": ["The third (N₂ and O₂)", "The first (H₂ and He)", "The second (CO₂ and CH₄)", "All of them"], "w": "An atmosphere rich in oxygen was made by life: Earth's only."}, {"q": "'Snowball Earth' means that…", "o": ["The whole Earth was almost covered in ice", "It snowed every day in summer", "The Earth was made of snow", "There were no clouds"], "w": "There were periods when the Earth was almost completely frozen."}], "len": 10}]};
+/* ---------- Shared game engine (Unit 2 section games) ---------- */
+const app=document.getElementById('app');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem(GAME.key+'-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+             set(k,v){try{localStorage.setItem(GAME.key+'-'+k,JSON.stringify(v))}catch(e){}}};
+let G=null,T=null;
+function stopT(){if(T){clearTimeout(T);T=null}}
+function header(back){
+  const gh=/github\.io$/.test(location.hostname)?'<a class="ghost" href="./">← All games</a>':'';
+  return `<div class="top"><div class="brand"><span class="ico">${GAME.icon}</span>${GAME.title}<small>${GAME.sub}</small></div><div class="row" style="justify-content:flex-end">${gh}${back?'<button class="ghost" id="home">Home</button>':''}</div></div>`;
+}
+function bindHome(){const h=document.getElementById('home');if(h)h.onclick=home}
+const bestOf=id=>store.get('best-'+id,null);
+function saveBest(id,s,n){const b=bestOf(id);if(!b||s/n>b[0]/b[1])store.set('best-'+id,[s,n])}
+function home(){
+  stopT();G=null;
+  let h=header(false)+`<p class="lead">${GAME.lead}</p><div class="modes">`;
+  GAME.modes.forEach(m=>{const b=bestOf(m.id);h+=`<button class="mode" data-m="${m.id}"><i>${m.tag}</i><b>${m.name}</b><span>${m.desc}</span>${b?`<i>Best: ${b[0]}/${b[1]}</i>`:''}</button>`});
+  h+=`</div>`;
+  if(GAME.cheat)h+=`<div class="panel"><b class="ph">Remember</b><ul class="list">${GAME.cheat.map(c=>`<li>${c}</li>`).join('')}</ul></div>`;
+  app.innerHTML=h;app.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.m));window.scrollTo(0,0);
+}
+function start(id){
+  stopT();const M=GAME.modes.find(m=>m.id===id);
+  G={M,i:0,score:0,max:0,streak:0,bestStreak:0,review:[]};
+  ({mcq:runMcq,sort:runSort,order:runOrder,match:runMatch}[M.type]||CUSTOM[M.type])(M);window.scrollTo(0,0);
+}
+function hud(i,n,label){return `<div class="hud"><span>${label?label+' · ':''}${i+1} / ${n}</span><span>Score ${G.score}${G.streak>1?` · <span class="streak">🔥 ${G.streak}</span>`:''}</span></div><div class="bar"><div style="width:${100*i/n}%"></div></div>`}
+function hit(ok){if(ok){G.score++;G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak)}else G.streak=0}
+function feedback(ok,html,fn,okWord){
+  const last=G.i+1>=G.qs.length;
+  document.getElementById('fb').innerHTML=`<div class="why ${ok?'ok':'bad'}"><b>${ok?(okWord||'Correct!'):'Not quite.'}</b> ${html}</div><button class="btn" id="nx" style="margin-top:10px;width:100%">${last?'See results':'Next'}</button>`;
+  const b=document.getElementById('nx');b.onclick=()=>{G.i++;G.i<G.qs.length?fn():finish()};b.focus({preventScroll:true});
+}
+function finish(){
+  stopT();const M=G.M;saveBest(M.id,G.score,G.max);const p=G.max?G.score/G.max:0;
+  let h=header(true)+`<div class="panel center"><span class="tag">${M.name} · finished</span><div class="big">${G.score} / ${G.max}</div><div>Mark: <b>${(p*10).toFixed(1)}</b> / 10 · best streak 🔥 ${G.bestStreak}</div><div>${p>=.9?'Outstanding! 🌍':p>=.7?'Very good!':p>=.5?'Passed. Keep practising!':'Keep going — try again!'}</div></div>`;
+  if(G.review.length)h+=`<div class="panel"><b class="ph">Review</b>${G.review.map(r=>`<div class="why bad">${r}</div>`).join('')}</div>`;
+  h+=`<div class="row"><button class="btn" id="again" style="flex:1">Play again</button><button class="btn sec" id="h2" style="flex:1">Home</button></div>`;
+  app.innerHTML=h;bindHome();document.getElementById('again').onclick=()=>start(M.id);document.getElementById('h2').onclick=home;window.scrollTo(0,0);
+}
+/* ---- multiple choice: qs [{q,o:[right,...],w}] ---- */
+function runMcq(M){G.qs=shuffle(M.qs).slice(0,M.len||10);G.max=G.qs.length;mcqStep()}
+function mcqStep(){
+  const q=G.qs[G.i],ord=shuffle(q.o.map((t,i)=>({t,ok:i===0})));
+  app.innerHTML=header(true)+hud(G.i,G.qs.length)+`<div class="panel pop"><div class="q">${q.q}</div><div class="opts">${ord.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('')}</div><div id="fb"></div></div>`;
+  bindHome();const bs=app.querySelectorAll('.opt');
+  bs.forEach(b=>b.onclick=()=>{const o=ord[+b.dataset.i];bs.forEach(x=>x.disabled=true);hit(o.ok);
+    bs.forEach((x,i)=>{if(ord[i].ok)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+    if(!o.ok)G.review.push(`<b>${q.q}</b><br>You said: ${o.t}<br>✔ ${q.o[0]} — ${q.w}`);
+    feedback(o.ok,q.w,mcqStep)});
+}
+/* ---- sort into bins: items [[text,bin,why?]] ---- */
+function runSort(M){G.qs=shuffle(M.items).slice(0,M.len||M.items.length);G.max=G.qs.length;sortStep()}
+function sortStep(){
+  const M=G.M,[item,ans,why]=G.qs[G.i];
+  app.innerHTML=header(true)+hud(G.i,G.qs.length)+`<div class="panel pop">${M.prompt?`<span class="tag">${M.prompt}</span>`:''}<div class="big-card">${item}</div><div class="cards">${M.bins.map((b,i)=>`<button class="opt bin" data-i="${i}">${b}</button>`).join('')}</div><div id="fb"></div></div>`;
+  bindHome();const bs=app.querySelectorAll('.opt');
+  bs.forEach(b=>b.onclick=()=>{const pick=M.bins[+b.dataset.i],ok=pick===ans;bs.forEach(x=>x.disabled=true);hit(ok);
+    bs.forEach((x,i)=>{if(M.bins[i]===ans)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+    const msg=`${item} → <b>${ans}</b>${why?'. '+why:''}`;if(!ok)G.review.push(msg);feedback(ok,msg,sortStep)});
+}
+/* ---- put in order: puzzles [{title,hint,items:[in order],note}] ---- */
+function runOrder(M){G.qs=M.keep?M.puzzles.slice():shuffle(M.puzzles);G.max=G.qs.reduce((a,p)=>a+p.items.length,0);orderStep()}
+function orderStep(){
+  const P=G.qs[G.i];let k=0,err=false,miss=0;
+  const pool=shuffle(P.items.map((t,i)=>({t,i})));
+  app.innerHTML=header(true)+hud(G.i,G.qs.length,'Puzzle')+`<div class="panel pop"><div class="q">${P.title}</div>${P.hint?`<p class="lead">${P.hint}</p>`:''}<ol class="seq" id="seq"></ol><div class="pool">${pool.map((x,j)=>`<button class="tile" data-j="${j}">${x.t}</button>`).join('')}</div><div id="fb"></div></div>`;
+  bindHome();const seq=document.getElementById('seq');
+  app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+    const x=pool[+b.dataset.j];
+    if(x.i===k){b.disabled=true;b.classList.add('used');seq.insertAdjacentHTML('beforeend',`<li class="${err?'late':''}">${x.t}</li>`);if(!err)G.score++;else miss++;G.streak=err?0:G.streak+1;G.bestStreak=Math.max(G.bestStreak,G.streak);err=false;k++;
+      if(k===P.items.length){app.querySelectorAll('.tile').forEach(t=>t.disabled=true);if(miss)G.review.push(`<b>${P.title}</b><br>${P.items.join(' → ')}`);
+        feedback(miss===0,(miss?`${miss} step(s) needed more than one try. `:'')+(P.note||P.items.join(' → ')),orderStep,'Perfect order!')}}
+    else{err=true;G.streak=0;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
+  });
+}
+/* ---- match pairs: sets [{title,pairs:[[left,right]]}] ---- */
+function runMatch(M){G.qs=shuffle(M.sets);G.max=G.qs.reduce((a,s)=>a+s.pairs.length,0);matchStep()}
+function matchStep(){
+  const S=G.qs[G.i],L=shuffle(S.pairs.map((p,i)=>({t:p[0],i}))),R=shuffle(S.pairs.map((p,i)=>({t:p[1],i})));
+  let sel=null,done=0;const bad={};
+  app.innerHTML=header(true)+hud(G.i,G.qs.length,'Set')+`<div class="panel pop"><div class="q">${S.title}</div><p class="lead">Tap one on the left, then its partner on the right.</p><div class="mcols"><div class="mcol">${L.map(x=>`<button class="tile l" data-i="${x.i}">${x.t}</button>`).join('')}</div><div class="mcol">${R.map(x=>`<button class="tile r" data-i="${x.i}">${x.t}</button>`).join('')}</div></div><div id="fb"></div></div>`;
+  bindHome();
+  app.querySelectorAll('.tile.l').forEach(b=>b.onclick=()=>{app.querySelectorAll('.tile.l').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b});
+  app.querySelectorAll('.tile.r').forEach(b=>b.onclick=()=>{
+    if(!sel){const l=app.querySelector('.tile.l:not(:disabled)');if(l){l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake')}return}
+    const li=+sel.dataset.i;
+    if(+b.dataset.i===li){[sel,b].forEach(x=>{x.disabled=true;x.classList.remove('sel');x.classList.add('ok')});hit(!bad[li]);if(bad[li])G.review.push(`${S.pairs[li][0]} ↔ <b>${S.pairs[li][1]}</b>`);sel=null;done++;
+      if(done===S.pairs.length){const m=Object.keys(bad).length;feedback(m===0,m?`${m} pair(s) needed more than one try.`:'All pairs matched at the first try.',matchStep,'Perfect!')}}
+    else{bad[li]=true;G.streak=0;[sel,b].forEach(x=>{x.classList.remove('shake');void x.offsetWidth;x.classList.add('shake')})}
+  });
+}
+const CUSTOM={};
+
+/* ---- Shield: threats fall; tap where the atmosphere stops them ---- */
+CUSTOM.shield=function(M){
+  G.qs=shuffle(M.threats.concat(M.threats)).slice(0,M.len||12);G.max=G.qs.length;G.lives=3;shieldStep();
+};
+function shieldStep(){
+  const M=G.M,th=G.qs[G.i],secs=M.secs||8;
+  const pos={thermo:30,meso:52,strato:71,ground:92};
+  app.innerHTML=header(true)+`<div class="hud"><span>${G.i+1} / ${G.qs.length} · ${'❤️'.repeat(G.lives)}${'🤍'.repeat(3-G.lives)}</span><span>Score ${G.score}${G.streak>1?` · <span class="streak">🔥 ${G.streak}</span>`:''}</span></div><div class="bar"><div style="width:${100*G.i/G.qs.length}%"></div></div>
+  <div class="panel pop"><span class="tag">Where is it stopped?</span>
+  <div class="sky2"><div class="b exo">Exosphere</div><div class="b thermo">Thermosphere</div><div class="b meso">Mesosphere</div><div class="b strato">Stratosphere · ozone layer</div><div class="b tropo">Troposphere</div><div class="b ground">Ground</div>
+  <div class="threat" id="th" style="animation-duration:${secs}s"><span>${th.icon}</span><b>${th.t}</b></div></div>
+  <div class="cards">${M.targets.map(t=>`<button class="opt bin" data-k="${t[0]}">${t[1]}</button>`).join('')}</div><div id="fb"></div></div>`;
+  bindHome();
+  const bs=app.querySelectorAll('.opt'),el=document.getElementById('th');
+  const answer=(k)=>{stopT();if(bs[0].disabled)return;bs.forEach(x=>x.disabled=true);const ok=k===th.k;hit(ok);
+    el.style.animation='none';el.style.top=pos[th.k]+'%';el.classList.add(ok?'blocked':'missed');
+    bs.forEach(x=>{if(x.dataset.k===th.k)x.classList.add('ok');else if(x.dataset.k===k)x.classList.add('bad')});
+    const name=M.targets.find(t=>t[0]===th.k)[1];
+    if(!ok){G.lives--;G.review.push(`<b>${th.t}</b> → ${name}. ${th.w}`)}
+    const msg=(k===null?'Too late! ':'')+`<b>${th.t}</b> → ${name}. ${th.w}`;
+    if(G.lives<=0){G.qs=G.qs.slice(0,G.i+1);document.getElementById('fb').innerHTML=`<div class="why bad"><b>No lives left!</b> ${msg}</div><button class="btn" id="nx" style="margin-top:10px;width:100%">See results</button>`;document.getElementById('nx').onclick=finish;return}
+    feedback(ok,msg,shieldStep,'Blocked!');
+  };
+  bs.forEach(b=>b.onclick=()=>answer(b.dataset.k));
+  T=setTimeout(()=>answer(null),secs*1000);
+}
+/* ---- Guess the percentage with a (logarithmic) slider ---- */
+CUSTOM.slider=function(M){G.qs=shuffle(M.items);G.max=G.qs.length*3;sliderStep()};
+function sliderStep(){
+  const it=G.qs[G.i];
+  const toV=p=>Math.pow(10,-2+4*p/1000),fmt=v=>v<0.1?v.toFixed(2):v<10?v.toFixed(1):Math.round(v).toString();
+  app.innerHTML=header(true)+hud(G.i,G.qs.length)+`<div class="panel pop"><span class="tag">Guess the percentage</span><div class="q">${it.q}</div>
+  <div class="guess"><span id="gv">1</span> %</div><input type="range" id="rg" min="0" max="1000" value="500" aria-label="Your guess">
+  <div class="scale"><span>0.01%</span><span>0.1%</span><span>1%</span><span>10%</span><span>100%</span></div>
+  <button class="btn" id="chk">Check</button><div id="fb"></div></div>`;
+  bindHome();
+  const rg=document.getElementById('rg'),gv=document.getElementById('gv');
+  rg.oninput=()=>gv.textContent=fmt(toV(+rg.value));gv.textContent=fmt(toV(500));
+  document.getElementById('chk').onclick=()=>{
+    const g=+fmt(toV(+rg.value)),err=Math.abs(Math.log10(g/it.v));rg.disabled=true;document.getElementById('chk').remove();
+    const pts=err<0.06?3:err<0.18?2:err<0.4?1:0;G.score+=pts;if(pts>=2){G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak)}else G.streak=0;
+    if(pts<2)G.review.push(`<b>${it.q}</b><br>You said ${g}% · right answer ${it.show}%`);
+    feedback(pts>=2,`+${pts} points. The answer is <b>${it.show}%</b>. ${it.w}`,sliderStep,pts===3?'Spot on!':'Close!');
+  };
+}
+
+home();
+</script>
+</body>
+</html>
