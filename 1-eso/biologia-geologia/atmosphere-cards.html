@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atmosphere Cards 1º ESO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#eaf0f6; --surface:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d3dbe6;
+  --ok:#1f8a4c; --bad:#c23b2c; --accent:#2d5fb3; --warm:#c2410c;
+  --l1:#cfe3f5; --l2:#a9cbee; --l3:#86ace0; --l4:#6886cc; --l5:#4a5fa8;
+  --display:"Unbounded",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161f; --surface:#1b2230; --ink:#e8edf5; --muted:#a3adbd; --line:#2f3a4d;
+  --ok:#3dbb72; --bad:#e25c4c; --accent:#6f9be6; --warm:#f08a4b;
+  --l1:#3c5f86; --l2:#344f78; --l3:#2d4269; --l4:#28375b; --l5:#202b4b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161f; --surface:#1b2230; --ink:#e8edf5; --muted:#a3adbd; --line:#2f3a4d;
+  --ok:#3dbb72; --bad:#e25c4c; --accent:#6f9be6; --warm:#f08a4b;
+  --l1:#3c5f86; --l2:#344f78; --l3:#2d4269; --l4:#28375b; --l5:#202b4b; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 28px;
+  -webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-family:var(--display);font-weight:800;font-size:18px}
+.brand small{display:block;font-family:var(--body);font-weight:400;font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.ghost{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;color:inherit;text-decoration:none;white-space:nowrap}
+.lead{color:var(--muted);margin:0;line-height:1.5}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.modes{grid-template-columns:1fr}}
+.mode{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:100px;transition:transform .12s}
+.mode:active{transform:scale(.97)}
+.mode b{font-family:var(--display);font-size:15px}
+.mode span{font-size:13.5px;color:var(--muted);line-height:1.4}
+.mode i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{padding:7px 11px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--surface)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.hud{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>div{height:100%;background:var(--accent);transition:width .3s}
+.q{font-family:var(--display);font-size:19px;line-height:1.35;font-weight:700}
+.tag{font-family:var(--mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.opts{display:grid;gap:8px}
+.opt{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:13px 14px;text-align:left;font-size:16px;line-height:1.35;display:flex;gap:10px;align-items:center}
+.opt .k{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 6px;flex:0 0 auto}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.opt:disabled{cursor:default}
+.why{border-left:4px solid var(--accent);padding:8px 12px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-radius:0 10px 10px 0;line-height:1.45}
+.why.bad{border-color:var(--bad)}
+.why.ok{border-color:var(--ok)}
+.btn{background:var(--accent);color:#fff;border-radius:12px;padding:13px 18px;font-weight:700;font-size:16px;text-align:center}
+.btn.sec{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.big{font-family:var(--display);font-size:44px;font-weight:800;text-align:center}
+.center{text-align:center}
+.sky{width:100%;max-width:460px;margin:0 auto;display:block}
+.sky .band{cursor:pointer;transition:filter .15s}
+.sky .band:hover{filter:brightness(1.08)}
+.sky .band.hit{stroke:var(--ok);stroke-width:5}
+.sky .band.miss{stroke:var(--bad);stroke-width:5}
+.sky .band.glow{stroke:#ffd23f;stroke-width:5}
+.sky text{fill:var(--ink);font-family:var(--body)}
+.sky .lbl{font-family:var(--display);font-size:15px;font-weight:700;fill:#1d2430}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.big-card{font-family:var(--display);font-size:24px;text-align:center;padding:18px;border:2px dashed var(--line);border-radius:14px;background:var(--surface)}
+.list{margin:0;padding-left:18px;line-height:1.5;color:var(--muted);font-size:14px}
+.streak{color:var(--warm)}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.pop{animation:pop .25s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.tmr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.tmr span{font-weight:700}
+.tmr button{font:inherit;font-weight:700;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.tmr button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tmr small{color:var(--muted);flex-basis:100%;font-size:13px}
+.clk{position:relative;height:22px;border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid var(--line);overflow:hidden}
+.clk i{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--accent) 35%,var(--surface));transition:width .2s linear}
+.clk b{position:relative;display:block;text-align:center;font-size:12.5px;line-height:20px;font-family:var(--mono)}
+.clk.low i{background:color-mix(in srgb,var(--bad) 45%,var(--surface))}
+
+.deck{position:relative}
+.deck .lrn{font-style:normal;font-size:12px;font-weight:700;color:var(--ok)}
+.flip{perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flip .inner{position:relative;min-height:240px;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;border-radius:18px;border:2px solid var(--line);background:var(--surface);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
+.face.back{transform:rotateY(180deg);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.face .t{font-family:var(--display);font-size:clamp(20px,5.5vw,28px);line-height:1.25}
+.face .a{font-size:clamp(17px,4.4vw,21px);line-height:1.45}
+.face small{position:absolute;bottom:10px;font-size:12px;color:var(--muted)}
+.face .tag{position:absolute;top:12px}
+.rate{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rate .btn{font-size:17px}
+.rate .again{background:var(--surface);color:var(--bad);border:2px solid var(--bad)}
+.rate .got{background:var(--ok);border-color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){.flip .inner{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ---------- Timer: optional countdown, shared by all Unit 2 games (choice saved in 'u2-timer') ---------- */
+const TIMER={
+  on:(()=>{try{return localStorage.getItem('u2-timer')==='1'}catch(e){return false}})(),id:null,
+  set(v){this.on=v;try{localStorage.setItem('u2-timer',v?'1':'0')}catch(e){}},
+  stop(){if(this.id){clearInterval(this.id);this.id=null}},
+  html(){return this.on?'<div class="clk" id="clk" role="timer"><i></i><b></b></div>':''},
+  start(secs,onEnd){
+    this.stop();if(!this.on)return;
+    const el=document.getElementById('clk'),end=Date.now()+secs*1000;
+    const tick=()=>{
+      if(!el||!el.isConnected){this.stop();return}
+      const ms=Math.max(0,end-Date.now());
+      el.querySelector('i').style.width=(100*ms/(secs*1000))+'%';
+      el.querySelector('b').textContent='⏱ '+Math.ceil(ms/1000)+' s';
+      el.classList.toggle('low',ms<=5000);
+      if(ms<=0){this.stop();onEnd()}
+    };
+    this.id=setInterval(tick,200);tick();
+  },
+  toggle(){return `<div class="tmr" role="group" aria-label="Timer"><span>⏱ Timer</span><button type="button" data-tmr="0" aria-pressed="${!this.on}">Off</button><button type="button" data-tmr="1" aria-pressed="${this.on}">On</button><small>${this.on?'Timer on: answer before the time runs out!':'No timer: take your time.'}</small></div>`},
+  bind(rerender){document.querySelectorAll('[data-tmr]').forEach(b=>b.onclick=()=>{this.set(b.dataset.tmr==='1');rerender()})}
+};
+
+const DECKS=[{"id": "layers", "icon": "☁️", "name": "Layers of the atmosphere", "cards": [["layers0", "Troposphere", "0–12 km · the temperature goes <b>down<\/b> as you go up · weather, clouds and vertical movements"], ["layers1", "Stratosphere", "12–50 km · the temperature goes <b>up<\/b> · the ozone layer is here"], ["layers2", "Mesosphere", "50–80 km · the temperature goes <b>down<\/b> · shooting stars burn up here"], ["layers3", "Thermosphere", "80–650 km · the temperature goes <b>up<\/b> · auroras, the ionosphere and the ISS"], ["layers4", "Exosphere", "650 km → 190,000 km · very little gas · it reaches half way to the Moon"], ["layers5", "Tropopause", "≈ 12 km · −50 °C · between the troposphere and the stratosphere"], ["layers6", "Stratopause", "≈ 50 km · 0 °C · between the stratosphere and the mesosphere"], ["layers7", "Mesopause", "≈ 80 km · −80 °C · the <b>coldest<\/b> point of the atmosphere"], ["layers8", "Thermopause", "≈ 650 km · between the thermosphere and the exosphere"], ["layers9", "Kármán line", "100 km · beyond it you are an astronaut!"], ["layers10", "The layers, from the ground up", "Troposphere → stratosphere → mesosphere → thermosphere → exosphere"], ["layers11", "Where are the auroras?", "In the thermosphere (in the ionosphere)"]]}, {"id": "history", "icon": "⏳", "name": "History of the atmosphere", "cards": [["history0", "1st atmosphere", "H₂ + He · it came from the nebula · transient · like Jupiter and Saturn"], ["history1", "2nd atmosphere", "CO₂ + CH₄ (no oxygen) · it came from volcanoes · long-lived · like Venus and Mars"], ["history2", "3rd atmosphere", "N₂ + O₂ · made by living beings · only the Earth has it"], ["history3", "Cyanobacteria", "The first living beings that released O₂ with photosynthesis"], ["history4", "Oxygenic photosynthesis", "Photosynthesis that releases O₂"], ["history5", "GOE", "Great Oxidation Event: about 2,500 million years ago, O₂ started to build up in the air"], ["history6", "Transient", "It didn't last (it lasted a short time)"], ["history7", "Long-lived", "It lasted a long time"], ["history8", "Snowball Earth", "A time when the Earth was almost completely covered in ice"], ["history9", "Which atmosphere is like Venus and Mars?", "The 2nd atmosphere (CO₂ + CH₄)"]]}, {"id": "air", "icon": "🫧", "name": "Composition of the air", "cards": [["air0", "N₂ (nitrogen) in dry air", "78% · the most abundant gas"], ["air1", "O₂ (oxygen) in dry air", "21%"], ["air2", "Ar (argon) in dry air", "0.9%"], ["air3", "CO₂ (carbon dioxide) in dry air", "0.04%"], ["air4", "Other gases in dry air", "0.06%"], ["air5", "Water vapour", "Variable: from 0% to 5% (about 1%)"], ["air6", "Dry air, from most to least abundant", "N₂ 78% → O₂ 21% → Ar 0.9% → other gases 0.06% → CO₂ 0.04%"]]}, {"id": "functions", "icon": "🛡️", "name": "Functions of the atmosphere", "cards": [["functions0", "The 4 functions of the atmosphere", "It provides gases · it protects us · it regulates the temperature · the water cycle"], ["functions1", "O₂ is used for…", "Breathing (cellular respiration)"], ["functions2", "CO₂ is used for…", "Photosynthesis"], ["functions3", "N₂ is used by…", "Some bacteria, which take it directly from the air"], ["functions4", "H₂O vapour is part of…", "The water cycle: clouds and rain"], ["functions5", "X-rays and γ rays are stopped in…", "The thermosphere"], ["functions6", "UVB and UVC are stopped by…", "The ozone layer (stratosphere)"], ["functions7", "Small solid bodies (meteors) burn up in…", "The mesosphere: shooting stars"], ["functions8", "Visible light…", "Reaches the ground"], ["functions9", "Winds", "Carry heat from the equator to the poles"]]}, {"id": "greenhouse", "icon": "🌡️", "name": "Greenhouse effect & global warming", "cards": [["greenhouse0", "Greenhouse effect", "Some gases keep part of the heat of the Earth, so the Earth is about 30 °C warmer"], ["greenhouse1", "Greenhouse gases", "H₂O, CO₂, CH₄ and O₃"], ["greenhouse2", "How do you know if a gas can be a greenhouse gas?", "Its molecules have 3 or more atoms, or 2 different kinds of atoms"], ["greenhouse3", "Why can't N₂, O₂ or Ar be greenhouse gases?", "They have only 1 atom or 2 atoms of the same kind"], ["greenhouse4", "+15 °C", "The average temperature of the Earth"], ["greenhouse5", "−15 °C", "The temperature of the Earth without the greenhouse effect"], ["greenhouse6", "+30 °C", "The warming thanks to greenhouse gases"], ["greenhouse7", "Global warming", "The rise in global temperature caused by more greenhouse gases from human activity"], ["greenhouse8", "The main gas of global warming", "CO₂, produced by burning fossil fuels"]]}, {"id": "pollution", "icon": "🏭", "name": "Air pollution", "cards": [["pollution0", "Air pollution", "A change in the atmosphere's composition"], ["pollution1", "Main causes of air pollution", "Burning fossil fuels, transport and industry"], ["pollution2", "PMx", "Particulate matter · x = maximum size in microns (µm)"], ["pollution3", "PM10", "Lung/heart disease and cancer"], ["pollution4", "PM2.5 and PM0.1", "Suspected brain disease"], ["pollution5", "SOx and NOx", "Sulphur oxides and nitrogen oxides · lung damage and acid rain"], ["pollution6", "CO", "Carbon monoxide · asphyxia"], ["pollution7", "O₃ at ground level", "Lung damage"], ["pollution8", "CFCs", "Chlorofluorocarbons · destroy the ozone layer (now banned)"], ["pollution9", "How does acid rain form?", "We burn fossil fuels → SOx and NOx go into the air → they mix with water in the clouds → acid rain"], ["pollution10", "Particles from biggest to smallest", "PM10 → PM2.5 → PM0.1 (the smaller, the deeper they get into our body)"]]}];
+const app=document.getElementById('app');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem('fc-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fc-'+k,JSON.stringify(v))}catch(e){}}};
+let S=null;
+function header(back){
+  const gh=/github\.io$/.test(location.hostname)?'<a class="ghost" href="unit-2-atmosphere.html">← Unit 2</a>':'';
+  return `<div class="top"><div class="brand">Atmosphere Cards<small>Biology &amp; Geology · 1º ESO · Unit 2 · Flashcards</small></div><div class="row" style="justify-content:flex-end">${gh}${back?'<button class="ghost" id="home">Home</button>':''}</div></div>`;
+}
+const known=()=>store.get('known',{});
+const all=()=>DECKS.flatMap(d=>d.cards.map(c=>({c,d})));
+function home(){
+  TIMER.stop();S=null;document.onkeydown=null;
+  const K=known(),rev=store.get('rev',false),total=all().length,kn=all().filter(x=>K[x.c[0]]).length;
+  let h=header(false)+`<p class="lead">Look at the card, say the answer in your head, then flip it. Be honest: tap <b>Again</b> if you didn't know it and the card will come back later.</p>
+  <div class="panel"><div class="chips"><b>Show first:</b><button class="chip" data-r="0" aria-pressed="${!rev}">The word</button><button class="chip" data-r="1" aria-pressed="${rev}">The answer</button></div></div>
+  ${TIMER.toggle().replace('No timer: take your time.','No timer: flip the card when you are ready.').replace('Timer on: answer before the time runs out!','Timer on: the card flips by itself after 10 seconds.')}
+  <div class="modes"><button class="mode deck" data-d="all"><i>${total} cards</i><b>🌍 All the unit</b><span>Every card from Unit 2, mixed.</span><i class="lrn">${kn?`✓ ${kn}/${total} learned`:''}</i></button>`;
+  DECKS.forEach(d=>{const n=d.cards.filter(c=>K[c[0]]).length;h+=`<button class="mode deck" data-d="${d.id}"><i>${d.cards.length} cards</i><b>${d.icon} ${d.name}</b><i class="lrn">${n?`✓ ${n}/${d.cards.length} learned`:''}</i></button>`});
+  h+=`</div>`;
+  if(kn)h+=`<div class="row"><button class="btn sec" id="unk" style="flex:1">Only the cards I haven't learned yet (${total-kn})</button><button class="ghost" id="clr">Reset progress</button></div>`;
+  app.innerHTML=h;TIMER.bind(home);
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{store.set('rev',b.dataset.r==='1');home()});
+  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>start(b.dataset.d));
+  const u=document.getElementById('unk');if(u)u.onclick=()=>start('unk');
+  const c=document.getElementById('clr');if(c)c.onclick=()=>{if(confirm('Forget which cards you have learned?')){store.set('known',{});home()}};
+  window.scrollTo(0,0);
+}
+function start(id){
+  const K=known();
+  let list=id==='all'||id==='unk'?all():DECKS.find(d=>d.id===id).cards.map(c=>({c,d:DECKS.find(d=>d.id===id)}));
+  if(id==='unk')list=list.filter(x=>!K[x.c[0]]);
+  if(!list.length){home();return}
+  S={id,queue:shuffle(list),n:list.length,done:0,first:0,seen:{},again:0,rev:store.get('rev',false)};
+  card();
+}
+function card(){
+  const x=S.queue[0],[cid,front,back]=x.c,f=S.rev?back:front,b=S.rev?front:back;
+  app.innerHTML=header(true)+`<div class="hud"><span>${x.d.icon} ${x.d.name}</span><span>${S.done} / ${S.n} learned</span></div><div class="bar"><div style="width:${100*S.done/S.n}%"></div></div>${TIMER.html()}
+  <div class="flip" id="fl" role="button" tabindex="0" aria-label="Flip the card"><div class="inner">
+   <div class="face"><span class="tag">${S.rev?'Answer':'Word'}</span><div class="${S.rev?'a':'t'}">${f}</div><small>Tap to flip · Space</small></div>
+   <div class="face back" aria-hidden="true"><span class="tag">${S.rev?'Word':'Answer'}</span><div class="${S.rev?'t':'a'}">${b}</div></div>
+  </div></div>
+  <div class="rate" id="rate" style="visibility:hidden"><button class="btn again" id="ag">😕 Again</button><button class="btn got" id="ok">🙂 Got it</button></div>`;
+  document.getElementById('home').onclick=home;
+  const fl=document.getElementById('fl'),rate=document.getElementById('rate');
+  const flip=()=>{TIMER.stop();fl.classList.toggle('on');const on=fl.classList.contains('on');fl.querySelectorAll('.face')[0].setAttribute('aria-hidden',on);fl.querySelectorAll('.face')[1].setAttribute('aria-hidden',!on);if(on){rate.style.visibility='visible';document.getElementById('ok').focus({preventScroll:true})}};
+  fl.onclick=flip;
+  document.getElementById('ag').onclick=()=>answer(false);document.getElementById('ok').onclick=()=>answer(true);
+  document.onkeydown=e=>{if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}else if(fl.classList.contains('on')){if(e.key==='ArrowLeft'||e.key==='1')answer(false);if(e.key==='ArrowRight'||e.key==='2')answer(true)}};
+  TIMER.start(10,()=>{if(!fl.classList.contains('on'))flip()});
+}
+function answer(ok){
+  TIMER.stop();const x=S.queue.shift(),cid=x.c[0],K=known();
+  if(ok){S.done++;if(!S.seen[cid])S.first++;K[cid]=true;store.set('known',K)}
+  else{S.again++;S.seen[cid]=true;if(K[cid]){delete K[cid];store.set('known',K)}S.queue.splice(Math.min(3,S.queue.length),0,x)}
+  S.queue.length?card():end();
+}
+function end(){
+  document.onkeydown=null;const p=S.first/S.n;
+  store.set('best-'+S.id,[S.first,S.n]);
+  app.innerHTML=header(true)+`<div class="panel center"><span class="tag">Deck finished</span><div class="big">${S.first} / ${S.n}</div><div>known at the first try${S.again?` · ${S.again} card(s) repeated`:''}</div><div>${p===1?'Perfect! You know them all 🌍':p>=.7?'Very good! Repeat the deck to make it perfect.':'Good work. Go through the deck again tomorrow!'}</div></div>
+  <div class="row"><button class="btn" id="again" style="flex:1">Go again</button><button class="btn sec" id="h2" style="flex:1">Home</button></div>`;
+  document.getElementById('home').onclick=home;document.getElementById('h2').onclick=home;const id=S.id;document.getElementById('again').onclick=()=>start(id);window.scrollTo(0,0);
+}
+home();
+
+</script>
+</body>
+</html>

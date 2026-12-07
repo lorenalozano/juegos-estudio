@@ -83,12 +83,22 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
 .pop{animation:pop .25s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.tmr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.tmr span{font-weight:700}
+.tmr button{font:inherit;font-weight:700;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.tmr button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tmr small{color:var(--muted);flex-basis:100%;font-size:13px}
+.clk{position:relative;height:22px;border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid var(--line);overflow:hidden}
+.clk i{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--accent) 35%,var(--surface));transition:width .2s linear}
+.clk b{position:relative;display:block;text-align:center;font-size:12.5px;line-height:20px;font-family:var(--mono)}
+.clk.low i{background:color-mix(in srgb,var(--bad) 45%,var(--surface))}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <script>
-/* ---------- Content (from Pablo's Unit 2 notebook: Atmosphere) ---------- */
+/* ---------- Content (from the Unit 2 notes: Atmosphere) ---------- */
 const TOPICS = {
   layers:{name:"Layers"},
   history:{name:"History"},
@@ -204,6 +214,28 @@ const DECKS = {
     items:[["O₂ for breathing","Provides gases"],["CO₂ for photosynthesis","Provides gases"],["N₂ for some bacteria","Provides gases"],["Ozone absorbs UVB and UVC","Protects"],["Meteoroids burn in the mesosphere","Protects"],["X-rays absorbed in the thermosphere","Protects"],["Greenhouse effect: +30 °C","Regulates temperature"],["Winds carry heat from the equator","Regulates temperature"],["Evaporation and condensation","Water cycle"],["Clouds and rain","Water cycle"]]}
 };
 
+/* ---------- Timer: optional countdown, shared by all Unit 2 games (choice saved in 'u2-timer') ---------- */
+const TIMER={
+  on:(()=>{try{return localStorage.getItem('u2-timer')==='1'}catch(e){return false}})(),id:null,
+  set(v){this.on=v;try{localStorage.setItem('u2-timer',v?'1':'0')}catch(e){}},
+  stop(){if(this.id){clearInterval(this.id);this.id=null}},
+  html(){return this.on?'<div class="clk" id="clk" role="timer"><i></i><b></b></div>':''},
+  start(secs,onEnd){
+    this.stop();if(!this.on)return;
+    const el=document.getElementById('clk'),end=Date.now()+secs*1000;
+    const tick=()=>{
+      if(!el||!el.isConnected){this.stop();return}
+      const ms=Math.max(0,end-Date.now());
+      el.querySelector('i').style.width=(100*ms/(secs*1000))+'%';
+      el.querySelector('b').textContent='⏱ '+Math.ceil(ms/1000)+' s';
+      el.classList.toggle('low',ms<=5000);
+      if(ms<=0){this.stop();onEnd()}
+    };
+    this.id=setInterval(tick,200);tick();
+  },
+  toggle(){return `<div class="tmr" role="group" aria-label="Timer"><span>⏱ Timer</span><button type="button" data-tmr="0" aria-pressed="${!this.on}">Off</button><button type="button" data-tmr="1" aria-pressed="${this.on}">On</button><small>${this.on?'Timer on: answer before the time runs out!':'No timer: take your time.'}</small></div>`},
+  bind(rerender){document.querySelectorAll('[data-tmr]').forEach(b=>b.onclick=()=>{this.set(b.dataset.tmr==='1');rerender()})}
+};
 /* ---------- Helpers ---------- */
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{const v=localStorage.getItem('aq-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
@@ -227,15 +259,15 @@ const MODES={
  exam:{name:"Exam mode",desc:"20 mixed questions, no hints until the end.",tag:"final check"}
 };
 function home(){
-  G=null;
-  let h=header(false)+`<p class="lead">Practise everything from Unit 2: layers, history of the atmosphere, air composition, functions, greenhouse effect, global warming and air pollution.</p><div class="modes">`;
+  G=null;TIMER.stop();
+  let h=header(false)+`<p class="lead">Practise everything from Unit 2: layers, history of the atmosphere, air composition, functions, greenhouse effect, global warming and air pollution.</p>${TIMER.toggle()}<div class="modes">`;
   for(const [k,m] of Object.entries(MODES)){const b=best(k);h+=`<button class="mode" data-m="${k}"><i>${m.tag}</i><b>${m.name}</b><span>${m.desc}</span>${b!=null?`<i>Best: ${b}</i>`:''}</button>`}
   h+=`</div><div class="panel"><b style="font-family:var(--display);font-size:14px">Cheat sheet</b><ul class="list">
 <li><b>Layers:</b> troposphere (0–12 km) → stratosphere (12–50) → mesosphere (50–80) → thermosphere (80–650) → exosphere (→ 190,000 km).</li>
 <li><b>Atmospheres:</b> 1st H₂+He (nebula) · 2nd CO₂+CH₄ (volcanoes) · 3rd N₂+O₂ (life).</li>
 <li><b>Dry air:</b> N₂ 78% · O₂ 21% · Ar 0.9% · CO₂ 0.04% · others 0.06% (+ water vapour 0–5%).</li>
 <li><b>Greenhouse gases:</b> H₂O, CO₂, CH₄, O₃ → +30 °C (−15 → +15 °C).</li></ul></div>`;
-  app.innerHTML=h;
+  app.innerHTML=h;TIMER.bind(home);
   app.querySelectorAll('.mode').forEach(b=>b.onclick=()=>({quiz:quizSetup,sky:skyStart,sort:sortSetup,exam:()=>quizStart('all',20,true)})[b.dataset.m]());
 }
 
@@ -258,25 +290,27 @@ function quizStart(topic,len,exam){
 }
 function quizQ(){
   const q=G.qs[G.i];const order=shuffle(q.o.map((t,i)=>({t,ok:i===0})));
-  let h=header(true)+`<div class="hud"><span>${G.i+1} / ${G.qs.length}</span><span>${G.exam?'Exam mode':`Score ${G.score}`}${!G.exam&&G.streak>1?` · <span class="streak">🔥 ${G.streak}</span>`:''}</span></div><div class="bar"><div style="width:${100*G.i/G.qs.length}%"></div></div>
+  let h=header(true)+`<div class="hud"><span>${G.i+1} / ${G.qs.length}</span><span>${G.exam?'Exam mode':`Score ${G.score}`}${!G.exam&&G.streak>1?` · <span class="streak">🔥 ${G.streak}</span>`:''}</span></div><div class="bar"><div style="width:${100*G.i/G.qs.length}%"></div></div>${TIMER.html()}
   <div class="panel pop"><span class="tag">${TOPICS[q.t].name}</span><div class="q">${q.q}</div><div class="opts">`;
   order.forEach((o,i)=>h+=`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${o.t}</span></button>`);
   h+=`</div><div id="fb"></div></div>`;
   app.innerHTML=h;bindHome();
   const bs=app.querySelectorAll('.opt');
-  bs.forEach(b=>b.onclick=()=>{
-    const o=order[+b.dataset.i];
+  const pick=b=>{TIMER.stop();if(bs[0].disabled)return;
+    const o=b?order[+b.dataset.i]:{t:"nothing (time's up)",ok:false};
     bs.forEach(x=>x.disabled=true);
     G.log.push({q,ok:o.ok,chosen:o.t});
     if(o.ok){G.score++;G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak)}else G.streak=0;
     if(G.exam){next();return}
     bs.forEach((x,i)=>{if(order[i].ok)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
-    document.getElementById('fb').innerHTML=`<div class="why ${o.ok?'ok':'bad'}"><b>${o.ok?'Correct!':'Not quite.'}</b> ${q.w}</div><button class="btn" id="nx" style="margin-top:10px;width:100%">${G.i+1<G.qs.length?'Next':'See results'}</button>`;
+    document.getElementById('fb').innerHTML=`<div class="why ${o.ok?'ok':'bad'}"><b>${o.ok?'Correct!':b?'Not quite.':'⏱ Time\'s up!'}</b> ${q.w}</div><button class="btn" id="nx" style="margin-top:10px;width:100%">${G.i+1<G.qs.length?'Next':'See results'}</button>`;
     document.getElementById('nx').onclick=next;document.getElementById('nx').focus();
-  });
+  };
+  bs.forEach(b=>b.onclick=()=>pick(b));TIMER.start(G.exam?25:20,()=>pick(null));
   function next(){G.i++;G.i<G.qs.length?quizQ():quizEnd()}
 }
 function quizEnd(){
+  TIMER.stop();
   const n=G.qs.length,mark=Math.round(100*G.score/n)/10;
   saveBest(G.mode,G.score,n);
   const wrong=G.log.filter(l=>!l.ok);
@@ -305,20 +339,21 @@ function skyStart(){
 }
 function skyQ(){
   const [k,c]=G.qs[G.i];
-  app.innerHTML=header(true)+`<div class="hud"><span>${G.i+1} / ${G.qs.length}</span><span>Score ${G.score}${G.streak>1?` · <span class="streak">🔥 ${G.streak}</span>`:''}</span></div><div class="bar"><div style="width:${100*G.i/G.qs.length}%"></div></div>
+  app.innerHTML=header(true)+`<div class="hud"><span>${G.i+1} / ${G.qs.length}</span><span>Score ${G.score}${G.streak>1?` · <span class="streak">🔥 ${G.streak}</span>`:''}</span></div><div class="bar"><div style="width:${100*G.i/G.qs.length}%"></div></div>${TIMER.html()}
   <div class="panel pop"><span class="tag">Tap the layer</span><div class="q">${c}</div>${skySvg()}<div id="fb"></div></div>`;
   bindHome();
   const bands=app.querySelectorAll('.band');let done=false;
-  bands.forEach(b=>b.onclick=()=>{
-    if(done)return;done=true;const ok=b.dataset.k===k;
-    if(ok){G.score++;G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);b.classList.add('hit')}else{G.streak=0;b.classList.add('miss');app.querySelector(`.band[data-k="${k}"]`).classList.add('glow')}
+  const tap=b=>{TIMER.stop();
+    if(done)return;done=true;const ok=!!b&&b.dataset.k===k;
+    if(ok){G.score++;G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);b.classList.add('hit')}else{G.streak=0;if(b)b.classList.add('miss');app.querySelector(`.band[data-k="${k}"]`).classList.add('glow')}
     // show names
     const ys=[405,315,225,135,45];let g='';LAYERS.forEach((L,i)=>g+=`<text class="lbl" x="210" y="${ys[i]+5}" text-anchor="middle">${L.en}</text>`);
     document.getElementById('names').innerHTML=g;
     const name=LAYERS.find(L=>L.k===k).en;
-    document.getElementById('fb').innerHTML=`<div class="why ${ok?'ok':'bad'}"><b>${ok?'Correct!':'Not quite.'}</b> It's the <b>${name}</b>.</div><button class="btn" id="nx" style="margin-top:10px;width:100%">${G.i+1<G.qs.length?'Next':'See results'}</button>`;
+    document.getElementById('fb').innerHTML=`<div class="why ${ok?'ok':'bad'}"><b>${ok?'Correct!':b?'Not quite.':'⏱ Time\'s up!'}</b> It's the <b>${name}</b>.</div><button class="btn" id="nx" style="margin-top:10px;width:100%">${G.i+1<G.qs.length?'Next':'See results'}</button>`;
     document.getElementById('nx').onclick=()=>{G.i++;G.i<G.qs.length?skyQ():simpleEnd('sky',skyStart)};
-  });
+  };
+  bands.forEach(b=>b.onclick=()=>tap(b));TIMER.start(15,()=>tap(null));
 }
 
 /* ---------- Sort it ---------- */
@@ -331,21 +366,23 @@ function sortSetup(){
 function sortStart(d){G={mode:'sort-'+d,deck:d,qs:shuffle(DECKS[d].items),i:0,score:0,streak:0,bestStreak:0};sortQ()}
 function sortQ(){
   const D=DECKS[G.deck],[item,ans]=G.qs[G.i];
-  let h=header(true)+`<div class="hud"><span>${D.name} · ${G.i+1} / ${G.qs.length}</span><span>Score ${G.score}${G.streak>1?` · <span class="streak">🔥 ${G.streak}</span>`:''}</span></div><div class="bar"><div style="width:${100*G.i/G.qs.length}%"></div></div>
+  let h=header(true)+`<div class="hud"><span>${D.name} · ${G.i+1} / ${G.qs.length}</span><span>Score ${G.score}${G.streak>1?` · <span class="streak">🔥 ${G.streak}</span>`:''}</span></div><div class="bar"><div style="width:${100*G.i/G.qs.length}%"></div></div>${TIMER.html()}
   <div class="panel pop"><div class="big-card">${item}</div><div class="cards">`;
   D.bins.forEach((b,i)=>h+=`<button class="opt" data-i="${i}" style="justify-content:center;text-align:center">${b}</button>`);
   h+=`</div><div id="fb"></div></div>`;
   app.innerHTML=h;bindHome();
   const bs=app.querySelectorAll('.opt');
-  bs.forEach(b=>b.onclick=()=>{
-    const pick=D.bins[+b.dataset.i],ok=pick===ans;bs.forEach(x=>x.disabled=true);
+  const choose=b=>{TIMER.stop();if(bs[0].disabled)return;
+    const ok=!!b&&D.bins[+b.dataset.i]===ans;bs.forEach(x=>x.disabled=true);
     if(ok){G.score++;G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak)}else G.streak=0;
     bs.forEach((x,i)=>{if(D.bins[i]===ans)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
-    document.getElementById('fb').innerHTML=`<div class="why ${ok?'ok':'bad'}"><b>${ok?'Correct!':'Not quite.'}</b> ${item} → <b>${ans}</b></div><button class="btn" id="nx" style="margin-top:10px;width:100%">${G.i+1<G.qs.length?'Next':'See results'}</button>`;
+    document.getElementById('fb').innerHTML=`<div class="why ${ok?'ok':'bad'}"><b>${ok?'Correct!':b?'Not quite.':'⏱ Time\'s up!'}</b> ${item} → <b>${ans}</b></div><button class="btn" id="nx" style="margin-top:10px;width:100%">${G.i+1<G.qs.length?'Next':'See results'}</button>`;
     document.getElementById('nx').onclick=()=>{G.i++;G.i<G.qs.length?sortQ():simpleEnd(G.mode,()=>sortStart(G.deck))};
-  });
+  };
+  bs.forEach(b=>b.onclick=()=>choose(b));TIMER.start(12,()=>choose(null));
 }
 function simpleEnd(mode,again){
+  TIMER.stop();
   const n=G.qs.length;saveBest(mode,G.score,n);
   app.innerHTML=header(true)+`<div class="panel center"><span class="tag">Finished</span><div class="big">${G.score} / ${n}</div><div>Best streak 🔥 ${G.bestStreak}</div><div>${G.score===n?'Perfect! 🌍':G.score>=n*.7?'Great job!':'Try again to beat your score.'}</div></div>
   <div class="row"><button class="btn" id="again" style="flex:1">Play again</button><button class="btn sec" id="h2" style="flex:1">Home</button></div>`;

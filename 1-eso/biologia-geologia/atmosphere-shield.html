@@ -84,6 +84,16 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .pop{animation:pop .25s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+.tmr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.tmr span{font-weight:700}
+.tmr button{font:inherit;font-weight:700;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.tmr button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tmr small{color:var(--muted);flex-basis:100%;font-size:13px}
+.clk{position:relative;height:22px;border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid var(--line);overflow:hidden}
+.clk i{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--accent) 35%,var(--surface));transition:width .2s linear}
+.clk b{position:relative;display:block;text-align:center;font-size:12.5px;line-height:20px;font-family:var(--mono)}
+.clk.low i{background:color-mix(in srgb,var(--bad) 45%,var(--surface))}
+
 .brand .ico{margin-right:6px}
 .ph{font-family:var(--display);font-size:14px}
 .bin{justify-content:center;text-align:center}
@@ -116,13 +126,35 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <div class="wrap" id="app"></div>
 <script>
 const GAME = {"key": "as", "icon": "🛡️", "title": "Atmosphere Shield", "sub": "Biology & Geology · 1º ESO · Unit 2 · Functions", "lead": "The atmosphere gives us gases, protects us, regulates the temperature and moves water. Defend the planet and learn its four functions!", "cheat": ["Provides gases: O₂ (breathing), CO₂ (photosynthesis), N₂ (some bacteria).", "Protects: X-rays, γ rays and extreme UV → thermosphere · small solids → mesosphere · UVB and UVC → ozone layer (stratosphere).", "Regulates temperature: greenhouse effect (+30 °C) and winds that move heat from the equator.", "Water cycle: most of it takes place in the atmosphere."], "modes": [{"id": "shield", "type": "shield", "name": "Shield defender", "tag": "arcade · 3 lives", "desc": "Something is falling from space! Tap where the atmosphere stops it before it lands.", "secs": 8, "targets": [["thermo", "Thermosphere"], ["meso", "Mesosphere"], ["strato", "Stratosphere (ozone)"], ["ground", "Reaches the ground"]], "threats": [{"t": "X-rays", "icon": "☢️", "k": "thermo", "w": "X-rays are absorbed high up, in the thermosphere."}, {"t": "Gamma rays (γ)", "icon": "⚡", "k": "thermo", "w": "Gamma rays are stopped in the thermosphere."}, {"t": "Extreme UV (UVX)", "icon": "🟣", "k": "thermo", "w": "The most energetic UV is absorbed in the thermosphere."}, {"t": "UVC rays", "icon": "🔆", "k": "strato", "w": "The ozone layer (stratosphere) absorbs UVC."}, {"t": "UVB rays", "icon": "🔆", "k": "strato", "w": "The ozone layer (stratosphere) absorbs UVB."}, {"t": "Meteoroid (small rock)", "icon": "☄️", "k": "meso", "w": "Small solids burn up in the mesosphere: shooting stars!"}, {"t": "Visible light", "icon": "☀️", "k": "ground", "w": "Light reaches the ground and heats it."}, {"t": "UVA rays", "icon": "🌞", "k": "ground", "w": "UVA is not stopped by the ozone layer: it reaches the ground (use sunscreen!)."}]}, {"id": "fn", "type": "sort", "name": "Four functions", "tag": "sort", "desc": "Which function of the atmosphere is it?", "prompt": "Which function?", "bins": ["Provides gases", "Protects", "Regulates temperature", "Water cycle"], "items": [["O₂ for breathing", "Provides gases"], ["CO₂ for photosynthesis", "Provides gases"], ["N₂ for some bacteria", "Provides gases"], ["Ozone absorbs UVB and UVC", "Protects"], ["Meteoroids burn up in the mesosphere", "Protects"], ["X-rays are absorbed in the thermosphere", "Protects"], ["Greenhouse effect: +30 °C", "Regulates temperature"], ["Winds carry heat from the equator", "Regulates temperature"], ["Evaporation and condensation", "Water cycle"], ["Clouds and rain", "Water cycle"]]}, {"id": "pairs", "type": "match", "name": "Function pairs", "tag": "match", "desc": "Match threats, gases and temperatures.", "sets": [{"title": "What comes from space ↔ where it stops", "pairs": [["X-rays and γ rays", "Thermosphere"], ["UVB and UVC", "Ozone layer (stratosphere)"], ["Small solid bodies", "Mesosphere"], ["Visible light", "Reaches the ground"]]}, {"title": "Gas ↔ use", "pairs": [["O₂", "Breathing"], ["CO₂", "Photosynthesis"], ["N₂", "Some bacteria"], ["H₂O vapour", "Clouds and rain"]]}, {"title": "Temperature ↔ meaning", "pairs": [["+15 °C", "Average temperature of the Earth"], ["−15 °C", "Without the greenhouse effect"], ["+30 °C", "Warming thanks to greenhouse gases"], ["Winds", "Carry heat from the equator to the poles"]]}]}, {"id": "cycle", "type": "order", "name": "In order", "tag": "2 puzzles", "desc": "Put the steps of the water cycle and of breathing in order.", "puzzles": [{"title": "The water cycle", "items": ["The Sun heats the water", "Evaporation: water vapour rises", "Condensation: clouds form", "Precipitation: rain or snow", "Water returns to rivers and the sea"]}, {"title": "Cellular respiration", "hint": "Food + O₂ → CO₂ + H₂O + energy", "items": ["We breathe in O₂ from the air", "O₂ reaches our cells", "Cells use food + O₂ to get energy", "They produce CO₂ and H₂O", "We breathe out CO₂"]}]}, {"id": "quiz", "type": "mcq", "name": "Functions quiz", "tag": "exam style", "desc": "Multiple-choice questions about the functions of the atmosphere.", "qs": [{"q": "Which gas do we take from the air for breathing?", "o": ["Oxygen", "Nitrogen", "Argon", "Helium"], "w": "O₂ for breathing (cellular respiration): food + O₂ → CO₂ + H₂O + energy."}, {"q": "Which gas do plants take from the air for photosynthesis?", "o": ["CO₂", "O₂", "N₂", "Ar"], "w": "Plants use CO₂ to make photosynthesis."}, {"q": "Nitrogen (N₂) from the air is taken by…", "o": ["Some bacteria", "All animals", "Our lungs", "Rocks"], "w": "Only some bacteria can take N₂ directly from the air."}, {"q": "Which of these is NOT a function of the atmosphere?", "o": ["Producing earthquakes", "Protecting us from radiation", "Regulating temperature", "Taking part in the water cycle"], "w": "Functions: provides gases, protects, regulates temperature, water cycle."}, {"q": "Which layer protects us by absorbing UVB and UVC?", "o": ["Stratosphere (ozone layer)", "Thermosphere", "Troposphere", "Exosphere"], "w": "The ozone layer, in the stratosphere."}, {"q": "Small solid bodies from space (meteoroids) burn up in the…", "o": ["Mesosphere", "Troposphere", "Stratosphere", "Exosphere"], "w": "The mesosphere protects us from small solids: we see shooting stars."}, {"q": "How does the atmosphere distribute heat around the planet?", "o": ["With winds, from the equator to the poles", "With earthquakes", "With the ozone layer", "It doesn't"], "w": "Winds carry heat from the hot equator towards the poles."}, {"q": "Where does most of the water cycle take place?", "o": ["In the atmosphere", "Inside the Earth", "In the exosphere", "In the core"], "w": "Evaporation, condensation and precipitation mostly happen in the atmosphere."}], "len": 8}]};
+/* ---------- Timer: optional countdown, shared by all Unit 2 games (choice saved in 'u2-timer') ---------- */
+const TIMER={
+  on:(()=>{try{return localStorage.getItem('u2-timer')==='1'}catch(e){return false}})(),id:null,
+  set(v){this.on=v;try{localStorage.setItem('u2-timer',v?'1':'0')}catch(e){}},
+  stop(){if(this.id){clearInterval(this.id);this.id=null}},
+  html(){return this.on?'<div class="clk" id="clk" role="timer"><i></i><b></b></div>':''},
+  start(secs,onEnd){
+    this.stop();if(!this.on)return;
+    const el=document.getElementById('clk'),end=Date.now()+secs*1000;
+    const tick=()=>{
+      if(!el||!el.isConnected){this.stop();return}
+      const ms=Math.max(0,end-Date.now());
+      el.querySelector('i').style.width=(100*ms/(secs*1000))+'%';
+      el.querySelector('b').textContent='⏱ '+Math.ceil(ms/1000)+' s';
+      el.classList.toggle('low',ms<=5000);
+      if(ms<=0){this.stop();onEnd()}
+    };
+    this.id=setInterval(tick,200);tick();
+  },
+  toggle(){return `<div class="tmr" role="group" aria-label="Timer"><span>⏱ Timer</span><button type="button" data-tmr="0" aria-pressed="${!this.on}">Off</button><button type="button" data-tmr="1" aria-pressed="${this.on}">On</button><small>${this.on?'Timer on: answer before the time runs out!':'No timer: take your time.'}</small></div>`},
+  bind(rerender){document.querySelectorAll('[data-tmr]').forEach(b=>b.onclick=()=>{this.set(b.dataset.tmr==='1');rerender()})}
+};
 /* ---------- Shared game engine (Unit 2 section games) ---------- */
 const app=document.getElementById('app');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{const v=localStorage.getItem(GAME.key+'-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
              set(k,v){try{localStorage.setItem(GAME.key+'-'+k,JSON.stringify(v))}catch(e){}}};
 let G=null,T=null;
-function stopT(){if(T){clearTimeout(T);T=null}}
+function stopT(){if(T){clearTimeout(T);T=null}TIMER.stop()}
 function header(back){
   const gh=/github\.io$/.test(location.hostname)?'<a class="ghost" href="unit-2-atmosphere.html">← Unit 2</a>':'';
   return `<div class="top"><div class="brand"><span class="ico">${GAME.icon}</span>${GAME.title}<small>${GAME.sub}</small></div><div class="row" style="justify-content:flex-end">${gh}${back?'<button class="ghost" id="home">Home</button>':''}</div></div>`;
@@ -132,18 +164,18 @@ const bestOf=id=>store.get('best-'+id,null);
 function saveBest(id,s,n){const b=bestOf(id);if(!b||s/n>b[0]/b[1])store.set('best-'+id,[s,n])}
 function home(){
   stopT();G=null;
-  let h=header(false)+`<p class="lead">${GAME.lead}</p><div class="modes">`;
+  let h=header(false)+`<p class="lead">${GAME.lead}</p>${TIMER.toggle()}<div class="modes">`;
   GAME.modes.forEach(m=>{const b=bestOf(m.id);h+=`<button class="mode" data-m="${m.id}"><i>${m.tag}</i><b>${m.name}</b><span>${m.desc}</span>${b?`<i>Best: ${b[0]}/${b[1]}</i>`:''}</button>`});
   h+=`</div>`;
   if(GAME.cheat)h+=`<div class="panel"><b class="ph">Remember</b><ul class="list">${GAME.cheat.map(c=>`<li>${c}</li>`).join('')}</ul></div>`;
-  app.innerHTML=h;app.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.m));window.scrollTo(0,0);
+  app.innerHTML=h;TIMER.bind(home);app.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.m));window.scrollTo(0,0);
 }
 function start(id){
   stopT();const M=GAME.modes.find(m=>m.id===id);
   G={M,i:0,score:0,max:0,streak:0,bestStreak:0,review:[]};
   ({mcq:runMcq,sort:runSort,order:runOrder,match:runMatch}[M.type]||CUSTOM[M.type])(M);window.scrollTo(0,0);
 }
-function hud(i,n,label){return `<div class="hud"><span>${label?label+' · ':''}${i+1} / ${n}</span><span>Score ${G.score}${G.streak>1?` · <span class="streak">🔥 ${G.streak}</span>`:''}</span></div><div class="bar"><div style="width:${100*i/n}%"></div></div>`}
+function hud(i,n,label){return `<div class="hud"><span>${label?label+' · ':''}${i+1} / ${n}</span><span>Score ${G.score}${G.streak>1?` · <span class="streak">🔥 ${G.streak}</span>`:''}</span></div><div class="bar"><div style="width:${100*i/n}%"></div></div>${TIMER.html()}`}
 function hit(ok){if(ok){G.score++;G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak)}else G.streak=0}
 function feedback(ok,html,fn,okWord){
   const last=G.i+1>=G.qs.length;
@@ -163,10 +195,11 @@ function mcqStep(){
   const q=G.qs[G.i],ord=shuffle(q.o.map((t,i)=>({t,ok:i===0})));
   app.innerHTML=header(true)+hud(G.i,G.qs.length)+`<div class="panel pop"><div class="q">${q.q}</div><div class="opts">${ord.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('')}</div><div id="fb"></div></div>`;
   bindHome();const bs=app.querySelectorAll('.opt');
-  bs.forEach(b=>b.onclick=()=>{const o=ord[+b.dataset.i];bs.forEach(x=>x.disabled=true);hit(o.ok);
+  const pick=b=>{stopT();if(bs[0].disabled)return;const o=b?ord[+b.dataset.i]:null,ok=!!(o&&o.ok);bs.forEach(x=>x.disabled=true);hit(ok);
     bs.forEach((x,i)=>{if(ord[i].ok)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
-    if(!o.ok)G.review.push(`<b>${q.q}</b><br>You said: ${o.t}<br>✔ ${q.o[0]} — ${q.w}`);
-    feedback(o.ok,q.w,mcqStep)});
+    if(!ok)G.review.push(`<b>${q.q}</b><br>You said: ${o?o.t:'nothing (time\'s up)'}<br>✔ ${q.o[0]} — ${q.w}`);
+    feedback(ok,(o?'':'⏱ Time\'s up! ')+q.w,mcqStep)};
+  bs.forEach(b=>b.onclick=()=>pick(b));TIMER.start(G.M.time||20,()=>pick(null));
 }
 /* ---- sort into bins: items [[text,bin,why?]] ---- */
 function runSort(M){G.qs=shuffle(M.items).slice(0,M.len||M.items.length);G.max=G.qs.length;sortStep()}
@@ -174,9 +207,10 @@ function sortStep(){
   const M=G.M,[item,ans,why]=G.qs[G.i];
   app.innerHTML=header(true)+hud(G.i,G.qs.length)+`<div class="panel pop">${M.prompt?`<span class="tag">${M.prompt}</span>`:''}<div class="big-card">${item}</div><div class="cards">${M.bins.map((b,i)=>`<button class="opt bin" data-i="${i}">${b}</button>`).join('')}</div><div id="fb"></div></div>`;
   bindHome();const bs=app.querySelectorAll('.opt');
-  bs.forEach(b=>b.onclick=()=>{const pick=M.bins[+b.dataset.i],ok=pick===ans;bs.forEach(x=>x.disabled=true);hit(ok);
+  const choose=b=>{stopT();if(bs[0].disabled)return;const ok=!!b&&M.bins[+b.dataset.i]===ans;bs.forEach(x=>x.disabled=true);hit(ok);
     bs.forEach((x,i)=>{if(M.bins[i]===ans)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
-    const msg=`${item} → <b>${ans}</b>${why?'. '+why:''}`;if(!ok)G.review.push(msg);feedback(ok,msg,sortStep)});
+    const msg=`${item} → <b>${ans}</b>${why?'. '+why:''}`;if(!ok)G.review.push(msg);feedback(ok,(b?'':'⏱ Time\'s up! ')+msg,sortStep)};
+  bs.forEach(b=>b.onclick=()=>choose(b));TIMER.start(M.time||12,()=>choose(null));
 }
 /* ---- put in order: puzzles [{title,hint,items:[in order],note}] ---- */
 function runOrder(M){G.qs=M.keep?M.puzzles.slice():shuffle(M.puzzles);G.max=G.qs.reduce((a,p)=>a+p.items.length,0);orderStep()}
@@ -188,10 +222,13 @@ function orderStep(){
   app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
     const x=pool[+b.dataset.j];
     if(x.i===k){b.disabled=true;b.classList.add('used');seq.insertAdjacentHTML('beforeend',`<li class="${err?'late':''}">${x.t}</li>`);if(!err)G.score++;else miss++;G.streak=err?0:G.streak+1;G.bestStreak=Math.max(G.bestStreak,G.streak);err=false;k++;
-      if(k===P.items.length){app.querySelectorAll('.tile').forEach(t=>t.disabled=true);if(miss)G.review.push(`<b>${P.title}</b><br>${P.items.join(' → ')}`);
+      if(k===P.items.length){stopT();app.querySelectorAll('.tile').forEach(t=>t.disabled=true);if(miss)G.review.push(`<b>${P.title}</b><br>${P.items.join(' → ')}`);
         feedback(miss===0,(miss?`${miss} step(s) needed more than one try. `:'')+(P.note||P.items.join(' → ')),orderStep,'Perfect order!')}}
     else{err=true;G.streak=0;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
   });
+  TIMER.start(P.time||7*P.items.length+5,()=>{if(k>=P.items.length)return;const left=P.items.length-k;app.querySelectorAll('.tile').forEach(t=>t.disabled=true);
+    for(;k<P.items.length;k++)seq.insertAdjacentHTML('beforeend',`<li class="late">${P.items[k]}</li>`);G.streak=0;G.review.push(`<b>${P.title}</b><br>${P.items.join(' → ')}`);
+    feedback(false,`⏱ Time's up! ${left} step(s) missing. `+(P.note||P.items.join(' → ')),orderStep)});
 }
 /* ---- match pairs: sets [{title,pairs:[[left,right]]}] ---- */
 function runMatch(M){G.qs=shuffle(M.sets);G.max=G.qs.reduce((a,s)=>a+s.pairs.length,0);matchStep()}
@@ -205,9 +242,12 @@ function matchStep(){
     if(!sel){const l=app.querySelector('.tile.l:not(:disabled)');if(l){l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake')}return}
     const li=+sel.dataset.i;
     if(+b.dataset.i===li){[sel,b].forEach(x=>{x.disabled=true;x.classList.remove('sel');x.classList.add('ok')});hit(!bad[li]);if(bad[li])G.review.push(`${S.pairs[li][0]} ↔ <b>${S.pairs[li][1]}</b>`);sel=null;done++;
-      if(done===S.pairs.length){const m=Object.keys(bad).length;feedback(m===0,m?`${m} pair(s) needed more than one try.`:'All pairs matched at the first try.',matchStep,'Perfect!')}}
+      if(done===S.pairs.length){stopT();const m=Object.keys(bad).length;feedback(m===0,m?`${m} pair(s) needed more than one try.`:'All pairs matched at the first try.',matchStep,'Perfect!')}}
     else{bad[li]=true;G.streak=0;[sel,b].forEach(x=>{x.classList.remove('shake');void x.offsetWidth;x.classList.add('shake')})}
   });
+  TIMER.start(S.time||6*S.pairs.length+8,()=>{if(done>=S.pairs.length)return;const left=S.pairs.length-done;app.querySelectorAll('.tile').forEach(t=>t.disabled=true);G.streak=0;
+    S.pairs.forEach((p,i)=>{if(!app.querySelector(`.tile.l.ok[data-i="${i}"]`))G.review.push(`${p[0]} ↔ <b>${p[1]}</b>`)});
+    feedback(false,`⏱ Time's up! ${left} pair(s) not matched: `+S.pairs.filter((p,i)=>!app.querySelector(`.tile.l.ok[data-i="${i}"]`)).map(p=>`${p[0]} ↔ <b>${p[1]}</b>`).join(' · '),matchStep)});
 }
 const CUSTOM={};
 
@@ -221,7 +261,7 @@ function shieldStep(){
   app.innerHTML=header(true)+`<div class="hud"><span>${G.i+1} / ${G.qs.length} · ${'❤️'.repeat(G.lives)}${'🤍'.repeat(3-G.lives)}</span><span>Score ${G.score}${G.streak>1?` · <span class="streak">🔥 ${G.streak}</span>`:''}</span></div><div class="bar"><div style="width:${100*G.i/G.qs.length}%"></div></div>
   <div class="panel pop"><span class="tag">Where is it stopped?</span>
   <div class="sky2"><div class="b exo">Exosphere</div><div class="b thermo">Thermosphere</div><div class="b meso">Mesosphere</div><div class="b strato">Stratosphere · ozone layer</div><div class="b tropo">Troposphere</div><div class="b ground">Ground</div>
-  <div class="threat" id="th" style="animation-duration:${secs}s"><span>${th.icon}</span><b>${th.t}</b></div></div>
+  <div class="threat" id="th" style="${TIMER.on?`animation-duration:${secs}s`:'animation:none;top:8%'}"><span>${th.icon}</span><b>${th.t}</b></div></div>
   <div class="cards">${M.targets.map(t=>`<button class="opt bin" data-k="${t[0]}">${t[1]}</button>`).join('')}</div><div id="fb"></div></div>`;
   bindHome();
   const bs=app.querySelectorAll('.opt'),el=document.getElementById('th');
@@ -235,7 +275,7 @@ function shieldStep(){
     feedback(ok,msg,shieldStep,'Blocked!');
   };
   bs.forEach(b=>b.onclick=()=>answer(b.dataset.k));
-  T=setTimeout(()=>answer(null),secs*1000);
+  if(TIMER.on)T=setTimeout(()=>answer(null),secs*1000);
 }
 /* ---- Guess the percentage with a (logarithmic) slider ---- */
 CUSTOM.slider=function(M){G.qs=shuffle(M.items);G.max=G.qs.length*3;sliderStep()};
@@ -255,6 +295,7 @@ function sliderStep(){
     if(pts<2)G.review.push(`<b>${it.q}</b><br>You said ${g}% · right answer ${it.show}%`);
     feedback(pts>=2,`+${pts} points. The answer is <b>${it.show}%</b>. ${it.w}`,sliderStep,pts===3?'Spot on!':'Close!');
   };
+  TIMER.start(25,()=>{const c=document.getElementById('chk');if(c)c.click()});
 }
 
 home();
