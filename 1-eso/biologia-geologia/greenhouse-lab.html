@@ -7,7 +7,7 @@
 <title>Greenhouse Lab 1º ESO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Caveat:wght@600&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 :root{
   --bg:#eaf0f6; --surface:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d3dbe6;
@@ -122,19 +122,18 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
 .tlcard{position:sticky;top:0;z-index:3;background:var(--surface);padding-bottom:6px}
 .tlcard .big-card{font-size:clamp(17px,4.6vw,24px);padding:12px 14px;line-height:1.3}
-.tlkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;font-weight:700}
-.tlkey span{display:flex;align-items:center;gap:6px}.tlkey i{width:22px;height:8px;border-radius:4px;background:var(--band)}
-.tl{display:flex;flex-direction:column}
-.tlend{font-family:var(--mono);font-size:12px;color:var(--muted);padding:4px 0 4px 64px}
-.tlr{display:grid;grid-template-columns:58px 22px 1fr;align-items:stretch;min-height:48px}
-.tld{align-self:center;font-family:var(--mono);font-size:11px;font-weight:700;text-align:right;padding-right:6px}
-.tlx{position:relative;width:8px;justify-self:center;background:var(--band)}
-.tlx::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--band);transform:translate(-50%,-50%)}
-.a1{--band:#d9534f}.a2{--band:#9a9a9a}.a3{--band:#3b82c4}
-.tls{align-self:center;margin:4px 0 4px 8px;min-height:40px;padding:6px 12px;border:2px dashed var(--line);border-radius:10px;background:transparent;font:inherit;font-size:14.5px;line-height:1.3;text-align:left;color:var(--muted);cursor:pointer}
-.tls:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
-.tls.ok{border-style:solid;border-color:var(--ok);color:inherit;background:color-mix(in srgb,var(--ok) 10%,var(--surface));cursor:default}
-.tls.late{border-style:solid;border-color:var(--warm);color:inherit;background:color-mix(in srgb,var(--warm) 10%,var(--surface));cursor:default}
+.nb{overflow-x:auto;border-radius:10px;border:1px solid #d9dde3;background-color:#fdfdf8;background-image:linear-gradient(#e3e7ee 1px,transparent 1px),linear-gradient(90deg,#e3e7ee 1px,transparent 1px);background-size:18px 18px;-webkit-overflow-scrolling:touch}
+.nbin{min-width:660px}
+.nbsvg{display:block;width:100%;height:auto}
+.nbsvg .hw{font-family:"Caveat","Segoe Print","Comic Sans MS",cursive;font-weight:600}
+.nbsvg .num{cursor:pointer}
+.nbsvg .num circle{fill:#fff;stroke:#5b6575;stroke-width:2.5;stroke-dasharray:5 4}
+.nbsvg .num text{font:700 18px var(--mono,monospace);fill:#3c4554}
+.nbsvg .num:hover circle,.nbsvg .num:focus circle{stroke:var(--accent);stroke-dasharray:none;outline:none}
+.nbsvg .spot.wrong .num circle{stroke:var(--bad);fill:#fde3e3;stroke-dasharray:none}
+.nbsvg .spot.late .pinl{stroke:#d9822b;stroke-dasharray:6 4}
+.nbhint{font-size:13px;color:var(--muted);margin:6px 0 0}
+@media (min-width:820px){.nbhint{display:none}}
 </style>
 </head>
 <body>
@@ -312,37 +311,62 @@ function sliderStep(){
   };
   TIMER.start(25,()=>{const c=document.getElementById('chk');if(c)c.click()});
 }
-/* ---- Timeline: place each event on a vertical line from 4,500 million years ago to today ---- */
+/* ---- Timeline in the style of the class notes: horizontal arrow on squared paper; tap the spot of each event ---- */
 CUSTOM.line=function(M){G.qs=shuffle(M.events.map((e,i)=>i));G.max=G.qs.length;G.busy=false;lineRender()};
+const NBC={red:'#9b1c1c',green:'#2f6f5e',blue:'#1f3a8a',ink:'#222'};
+function lineSvg(M){
+  const Y0=330,Y1=366;let s=`<svg class="nbsvg" viewBox="0 0 1100 470" role="img" aria-label="Timeline of the atmosphere, from 4.5 billion years ago to the present">
+  <defs><pattern id="hR" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="${NBC.red}" stroke-width="2"/></pattern>
+  <pattern id="hK" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="${NBC.ink}" stroke-width="1.6"/></pattern>
+  <pattern id="hB" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><line x1="0" y1="0" x2="0" y2="11" stroke="${NBC.blue}" stroke-width="1.6"/></pattern></defs>`;
+  // the three atmospheres, written above like in the notes
+  M.cols.forEach((c,k)=>{const x=[20,330,640][k];s+=`<text class="hw" x="${x}" y="40" font-size="34" fill="${NBC.ink}">${k+1}</text>`;c.forEach((l,j)=>s+=`<text class="hw" x="${x+6}" y="${72+j*24}" font-size="21" fill="${NBC.blue}">• ${l}</text>`)});
+  // arrow
+  s+=`<rect x="20" y="${Y0}" width="47" height="${Y1-Y0}" fill="url(#hR)"/><rect x="67" y="${Y0}" width="324" height="${Y1-Y0}" fill="url(#hK)"/><rect x="391" y="${Y0}" width="575" height="${Y1-Y0}" fill="url(#hB)"/>
+  <rect x="394" y="${Y0+3}" width="60" height="${Y1-Y0-6}" fill="#fdfdf8"/><text class="hw" x="424" y="${Y0+25}" font-size="20" text-anchor="middle" fill="${NBC.blue}">300 My</text>
+  <rect x="622" y="${Y0+3}" width="42" height="${Y1-Y0-6}" fill="#fdfdf8"/><text class="hw" x="643" y="${Y0+25}" font-size="18" text-anchor="middle" fill="${NBC.blue}">100 My</text>
+  <path d="M20 ${Y0}H966V${Y0-26}L1049 ${(Y0+Y1)/2}L966 ${Y1+26}V${Y1}H20Z" fill="none" stroke="${NBC.ink}" stroke-width="2.6" stroke-linejoin="round"/>
+  <line x1="67" y1="${Y0}" x2="67" y2="${Y1}" stroke="${NBC.ink}" stroke-width="4"/><line x1="391" y1="${Y0}" x2="391" y2="${Y1}" stroke="${NBC.ink}" stroke-width="5"/>
+  <text class="hw" x="20" y="${Y0-8}" font-size="19" fill="${NBC.ink}">−4.5 By</text><text class="hw" x="386" y="${Y0-8}" font-size="19" text-anchor="end" fill="${NBC.ink}">−2.5 By</text>
+  <text class="hw" x="380" y="${Y1+24}" font-size="19" text-anchor="end" fill="${NBC.ink}">2nd</text><text class="hw" x="643" y="${Y1+24}" font-size="19" text-anchor="middle" fill="${NBC.ink}">−625</text>`;
+  // event spots
+  M.events.forEach((e,i)=>{
+    const up=e.side!=='down',ly=up?[312,270,226,184][e.lvl]:[408,426][e.lvl],tipY=up?Y0-2:Y1+2,lx=e.lx||e.x,anchor=e.anchor||'middle';
+    const endY=up?ly+(e.lab.length>1?26:8):ly-20;
+    s+=`<g class="spot" data-i="${i}"><path class="pinl" d="M${lx} ${endY} L${e.x} ${tipY}" stroke="${NBC[e.col]}" stroke-width="2" fill="none"/><path d="M${e.x-6} ${tipY+(up?-9:9)} L${e.x} ${tipY} L${e.x+6} ${tipY+(up?-9:9)}" stroke="${NBC[e.col]}" stroke-width="2" fill="none"/>
+    <g class="lab" style="display:none">${e.lab.map((l,j)=>`<text class="hw" x="${lx}" y="${ly+j*24}" font-size="${j?20:23}" text-anchor="${anchor}" fill="${NBC[e.col]}">${l}</text>`).join('')}</g>
+    <g class="num" role="button" tabindex="0" aria-label="Spot ${i+1}"><circle cx="${lx}" cy="${up?ly-6:ly-6}" r="17"/><text x="${lx}" y="${ly}" text-anchor="middle">${i+1}</text></g></g>`;
+  });
+  return s+`</svg>`;
+}
 function lineRender(){
   const M=G.M;
   app.innerHTML=header(true)+`<div id="lh"></div><div class="panel pop"><div class="tlcard"><span class="tag">Where does it go on the timeline?</span><div class="big-card" id="ev"></div></div>
-  <div class="tlkey">${M.bands.map((b,i)=>`<span class="a${i+1}"><i></i>${b}</span>`).join('')}</div>
-  <div class="tl"><div class="tlend">⬆ ${M.top}</div>${M.events.map((e,i)=>`<div class="tlr a${e.a}"><span class="tld">${e.d||''}</span><span class="tlx"></span><button class="tls" data-i="${i}" aria-label="Place ${i+1}">${i+1}</button></div>`).join('')}<div class="tlend">⬇ ${M.bottom}</div></div><div id="fb"></div></div>`;
+  <div class="nb"><div class="nbin">${lineSvg(M)}</div></div><p class="nbhint">Tap the number where the event goes. Swipe sideways to see the whole timeline (or turn your phone 📱↔️).</p><div id="fb"></div></div>`;
   bindHome();
-  app.querySelectorAll('.tls').forEach(b=>b.onclick=()=>linePick(+b.dataset.i,b));
+  app.querySelectorAll('.spot').forEach(g=>{const n=g.querySelector('.num');n.onclick=()=>linePick(+g.dataset.i,g);n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();linePick(+g.dataset.i,g)}}});
   lineStep();
 }
 function lineStep(){
   const M=G.M,e=M.events[G.qs[G.i]];G.miss=false;G.busy=false;
   document.getElementById('lh').innerHTML=hud(G.i,G.qs.length,'Event');
-  const ev=document.getElementById('ev');ev.innerHTML=`<span style="font-size:30px">${e.icon}</span> ${e.t}`;ev.classList.remove('pop');void ev.offsetWidth;ev.classList.add('pop');
+  const ev=document.getElementById('ev');ev.innerHTML=`<span style="font-size:28px">${e.icon}</span> ${e.t}`;ev.classList.remove('pop');void ev.offsetWidth;ev.classList.add('pop');
   TIMER.start(M.time||15,()=>linePlace(true));
 }
-function linePick(i,b){
-  if(G.busy||b.disabled)return;
+function linePick(i,g){
+  if(G.busy||g.classList.contains('done'))return;
   if(i===G.qs[G.i]){linePlace(false);return}
-  G.miss=true;G.streak=0;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450);
+  G.miss=true;G.streak=0;g.classList.remove('wrong');void g.getBBox();g.classList.add('wrong');setTimeout(()=>g.classList.remove('wrong'),600);
 }
 function linePlace(timeout){
   stopT();G.busy=true;
-  const M=G.M,k=G.qs[G.i],e=M.events[k],slot=app.querySelector(`.tls[data-i="${k}"]`),bad=timeout||G.miss;
-  slot.innerHTML=`${e.icon} ${e.t}`;slot.disabled=true;slot.classList.add(bad?'late':'ok');
+  const M=G.M,k=G.qs[G.i],e=M.events[k],g=app.querySelector(`.spot[data-i="${k}"]`),bad=timeout||G.miss;
+  g.classList.add('done',bad?'late':'ok');g.querySelector('.num').style.display='none';g.querySelector('.lab').style.display='';
   if(bad){G.streak=0;G.review.push(`${e.icon} <b>${e.t}</b> → ${e.when}`)}else{G.score++;G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak)}
   if(timeout)document.getElementById('ev').innerHTML+=`<div class="why bad" style="margin-top:8px"><b>⏱ Time's up!</b> It goes ${e.when}.</div>`;
-  slot.scrollIntoView({behavior:'smooth',block:'nearest'});
-  if(G.i+1<G.qs.length)setTimeout(()=>{G.i++;lineStep()},timeout?1800:bad?900:550);
-  else{document.getElementById('lh').innerHTML=hud(G.qs.length-1,G.qs.length,'Event');document.querySelector('.tlcard').remove();
+  const nb=app.querySelector('.nb'),sv=nb.querySelector('svg'),x=e.x/1100*sv.getBoundingClientRect().width;nb.scrollTo({left:Math.max(0,x-nb.clientWidth/2),behavior:'smooth'});
+  if(G.i+1<G.qs.length)setTimeout(()=>{G.i++;lineStep()},timeout?1800:bad?900:600);
+  else{document.getElementById('lh').innerHTML=hud(G.qs.length-1,G.qs.length,'Event');document.querySelector('.tlcard').remove();app.querySelector('.nbhint').remove();
     feedback(G.score>=G.qs.length*.7,`${G.score} of ${G.qs.length} events placed at the first try. ${M.note||''}`,()=>{},G.score===G.qs.length?'Perfect timeline!':'Well done!')}
 }
 
