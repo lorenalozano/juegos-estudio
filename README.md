@@ -10,7 +10,7 @@ estilos.css                 Estilos comunes de todos los menús
 404.html                    Página de error; redirige los enlaces antiguos
 6-primaria/
   index.html                Menú de asignaturas de 6º
-  lengua/                   lengua-tema2-quest.html, expedicion-verbo.html (10 juegos + 2 exámenes)
+  lengua/                   lengua-tema2-quest.html, expedicion-verbo.html (Tema 3: 10 juegos + 2 exámenes)
   ingles/                   landscape-explorer.html
   ciencias-naturales/       cuerpo-quest.html
 1-eso/
