@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Expedición Verbo · Lengua 6.º Primaria · Tema 3</title>
-<meta name="claude:search" content="Juego de repaso del tema 3 de Lengua para 6.º de Primaria con diez minijuegos: separar raíz y desinencia, conjugaciones, verbos regulares, irregulares y defectivos, persona, número y tiempo, familias de palabras y campos semánticos, recursos literarios, tildes en palabras compuestas y adverbios en -mente, el texto histórico y trucos sintácticos. Incluye dos exámenes de autoevaluación con nota sobre 10, de nivel medio y alto, con corrección explicada. Estilo de cuaderno escolar con colores turquesa, rojo y naranja.">
+<meta name="claude:search" content="Juego de repaso del tema 3 de Lengua para 6.º de Primaria con once minijuegos, uno de ellos para escribir con pistas y dictado pensado para alumnos con dislexia: separar raíz y desinencia, conjugaciones, verbos regulares, irregulares y defectivos, persona, número y tiempo, familias de palabras y campos semánticos, recursos literarios, tildes en palabras compuestas y adverbios en -mente, el texto histórico y trucos sintácticos. Incluye dos exámenes de autoevaluación con nota sobre 10, de nivel medio y alto, con corrección explicada. Estilo de cuaderno escolar con colores turquesa, rojo y naranja.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: alegre y clara, como el libro de texto de 6.º de Primaria; frases cortas que animan.
    IDEA: un cuaderno de expedición donde cada palabra se abre en raíz + desinencia.
@@ -44,7 +44,8 @@ h2.sec{font-size:26px;margin:30px 0 4px}.secp{color:var(--soft);margin:0 0 14px;
 .card:hover{transform:translateY(-2px)}.card:active{transform:translateY(2px)}
 .ico{flex:0 0 50px;height:50px;border-radius:15px;display:grid;place-items:center;color:#fff;font:800 22px "Baloo 2",system-ui,sans-serif}
 .card h3{font-size:19px}.card small{display:block;color:var(--soft);font-weight:700;font-size:14px;line-height:1.3}
-.stars{margin-left:auto;font-size:15px;color:var(--orange);white-space:nowrap;letter-spacing:1px}
+.card>span:nth-child(2){flex:1}
+.stars{margin-left:auto;flex:none;font-size:15px;color:var(--orange);white-space:nowrap;letter-spacing:0}
 .exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .exam{border-radius:22px;padding:20px;color:#fff;text-align:left;box-shadow:var(--sh)}
 .exam h3{font-size:26px}.exam p{margin:4px 0 12px;font-weight:700;opacity:.92}
@@ -123,6 +124,27 @@ details.tip ul{margin:6px 0;padding-left:20px}
 .ri{background:var(--card);border-radius:16px;padding:12px 14px;border:2px solid var(--line);border-left:8px solid var(--ok)}
 .ri.x{border-left-color:var(--bad)}.ri .q{font-weight:800}.ri p{margin:4px 0 0;font-size:15px}
 .ri .y{color:var(--bad);font-weight:800}.ri .c{color:var(--ok);font-weight:800}.ri .e{color:var(--soft)}
+/* escritura y dislexia */
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.spk{width:44px;height:44px;border-radius:14px;background:var(--tealbg);color:var(--teal);display:grid;place-items:center;flex:none}
+.spk svg{width:24px;height:24px}
+input.txt.w2{font-size:30px;letter-spacing:.08em;text-align:center;padding:14px}
+.say{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.wq small{display:block;font-size:16px;color:var(--soft);margin-top:4px}
+.wrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.hintbox{margin-top:12px;text-align:center}
+.boxes{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.boxes i{display:grid;place-items:center;width:32px;height:42px;border-bottom:4px solid var(--teal);font:800 26px "Atkinson Hyperlegible",Nunito,system-ui,sans-serif;font-style:normal;color:var(--teal)}
+.tiles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tile{min-width:46px;min-height:50px;border-radius:12px;background:var(--orbg);border:2px solid var(--orange);font:800 24px "Atkinson Hyperlegible",Nunito,system-ui,sans-serif}
+.tile.used{opacity:.25;pointer-events:none}
+.dw{font:700 28px/1.3 "Atkinson Hyperlegible",Nunito,system-ui,sans-serif;letter-spacing:.08em;margin:6px 0}
+.dw .x{color:var(--bad);text-decoration:underline wavy;text-underline-offset:5px}
+.dw .t{color:var(--orange);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.dysb{background:#fff;color:#17818a;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;min-height:36px}
+body.dys{font-family:"Atkinson Hyperlegible",Nunito,system-ui,sans-serif;letter-spacing:.03em;word-spacing:.12em}
+.dys .qt,.dys .opt,.dys blockquote,.dys input.txt,.dys .fb,.dys .fr,.dys .ri,.dys details.tip div,.dys .card small{font-family:"Atkinson Hyperlegible",Nunito,system-ui,sans-serif;letter-spacing:.04em;line-height:1.6}
+.dys .qt{font-size:22px}.dys .opt{font-size:18px}.dys blockquote{font-size:19px}
 @media (prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease}@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}}
 </style>
 </head>
@@ -134,12 +156,12 @@ details.tip ul{margin:6px 0;padding-left:20px}
   <div class="hero">
     <div class="lbl">Lengua · 6.º Primaria · Tema 3</div>
     <h1>Expedición Verbo</h1>
-    <p>Diez juegos para repasar el temario y dos exámenes para ponerte nota tú mismo.</p>
+    <p>Once juegos para repasar el temario y dos exámenes para ponerte nota tú mismo. Las preguntas cambian en cada partida.</p>
     <div class="word" aria-label="cant, raíz; ábamos, desinencia">
       <div><span class="r">cant</span><small>raíz</small></div>
       <div><span class="d">ábamos</span><small>desinencia</small></div>
     </div>
-    <div class="prog"><span class="pill" id="pStars">★ 0 / 30</span><span class="pill" id="pExams">Exámenes: sin hacer</span></div>
+    <div class="prog"><span class="pill" id="pStars">★ 0 / 33</span><span class="pill" id="pExams">Exámenes: sin hacer</span><button class="dysb" id="dysB" aria-pressed="true">Letra clara: sí</button></div>
   </div>
 
   <h2 class="sec">Juegos de repaso</h2>
@@ -165,7 +187,7 @@ details.tip ul{margin:6px 0;padding-left:20px}
   <p class="gname" id="gname"></p>
   <div class="streak" id="streak"></div>
   <div class="qcard pop" id="qcard">
-    <div class="qn" id="qn"></div>
+    <div class="qhead"><div class="qn" id="qn"></div><button class="spk" id="spk" aria-label="Leer en voz alta" title="Leer en voz alta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
     <div id="qbody"></div>
     <div class="fb hidden" id="fb"></div>
     <div class="act"><button class="btn" id="go" disabled>Comprobar</button></div>
@@ -284,7 +306,136 @@ mc('¿Qué tipo de sintagma es?',['nominal','verbal','adjetival','adverbial'],'n
 mc('Al pasar una oración a voz pasiva, el complemento directo se convierte en…',['sujeto','verbo','complemento circunstancial','adjetivo'],'sujeto','Y hay que hacer concordar el verbo con el nuevo sujeto.'),
 mc('El verbo en voz pasiva se forma con…',['ser + participio','haber + participio','estar + gerundio','ir a + infinitivo'],'ser + participio','fue encontrado, fueron encontradas.')];
 
+/* ---------- Generadores: preguntas nuevas en cada partida ---------- */
+const pickR=a=>a[Math.random()*a.length|0];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const VERBS={ar:['cantar','saltar','bailar','mirar','nadar','pintar','trabajar','escuchar','caminar','ayudar','dibujar','cocinar','lavar','viajar','entrar','ganar','preparar','comprar','arreglar','plantar','estudiar','saludar','cenar','limpiar','regalar'],er:['comer','beber','correr','temer','aprender','vender','meter','barrer','comprender','responder','prometer','deber','esconder','toser'],ir:['vivir','partir','subir','decidir','recibir','unir','permitir','cumplir','aplaudir','sufrir','discutir','compartir','repartir','asistir','insistir']};
+const END={ar:{'Presente':['o','as','a','amos','áis','an'],'Pret. imperfecto':['aba','abas','aba','ábamos','abais','aban'],'Pret. perfecto simple':['é','aste','ó','amos','asteis','aron']},
+er:{'Presente':['o','es','e','emos','éis','en'],'Pret. imperfecto':['ía','ías','ía','íamos','íais','ían'],'Pret. perfecto simple':['í','iste','ió','imos','isteis','ieron']},
+ir:{'Presente':['o','es','e','imos','ís','en'],'Pret. imperfecto':['ía','ías','ía','íamos','íais','ían'],'Pret. perfecto simple':['í','iste','ió','imos','isteis','ieron']}};
+const FUT=['é','ás','á','emos','éis','án'],CND=['ía','ías','ía','íamos','íais','ían'];
+const HAB={'Pret. perfecto compuesto':['he','has','ha','hemos','habéis','han'],'Pret. pluscuamperfecto':['había','habías','había','habíamos','habíais','habían'],'Futuro compuesto':['habré','habrás','habrá','habremos','habréis','habrán'],'Condicional compuesto':['habría','habrías','habría','habríamos','habríais','habrían']};
+const PERS=[['1.ª','singular'],['2.ª','singular'],['3.ª','singular'],['1.ª','plural'],['2.ª','plural'],['3.ª','plural']];
+function conj(inf,ti,i){const t=inf.slice(-2),r=inf.slice(0,-2);
+  if(END[t][ti])return r+END[t][ti][i];
+  if(ti==='Futuro simple')return inf+FUT[i];
+  if(ti==='Condicional simple')return inf+CND[i];
+  if(HAB[ti])return HAB[ti][i]+' '+r+(t==='ar'?'ado':'ido');
+  if(ti==='Imperativo')return r+(i===1?(t==='ar'?'a':'e'):(t==='ar'?'ad':t==='er'?'ed':'id'));}
+// formas que se pueden confundir con otra persona o tiempo: no se preguntan
+function ambiguo(t,ti,i){
+  if((i===0||i===2)&&/imperfecto|Condicional|pluscuam/.test(ti))return true;
+  if(i===3&&t!=='er'&&(ti==='Presente'||ti==='Pret. perfecto simple'))return true;
+  if(ti==='Presente'&&i===2)return true;
+  if(ti==='Imperativo'&&i!==4)return true;
+  return false;}
+const randVerb=()=>{const t=pickR(['ar','er','ir']);return pickR(VERBS[t])};
+function randForm(simple){for(;;){const inf=randVerb(),t=inf.slice(-2);
+  const ti=simple?pickR(['Presente','Pret. imperfecto','Pret. perfecto simple','Futuro simple','Condicional simple']):pickR(TIEMPOS),i=Math.random()*6|0;
+  if(ambiguo(t,ti,i))continue;return {inf,t,ti,i,f:conj(inf,ti,i),r:inf.slice(0,-2)}}}
+const genSplit=n=>Array.from({length:n},()=>{const x=randForm(true);return {t:'split',w:x.f,c:x.r.length,inf:x.inf,exp:`${x.inf} → raíz ${x.r}-; desinencia -${x.f.slice(x.r.length)}.`}});
+const genPnt=n=>Array.from({length:n},()=>{const x=randForm(false);return {t:'pnt',f:x.f,v:x.inf,p:PERS[x.i][0],n:PERS[x.i][1],ti:x.ti}});
+const genConjMC=n=>Array.from({length:n},()=>{const x=randForm(true),c={ar:'1.ª',er:'2.ª',ir:'3.ª'}[x.t];return {t:'mc',big:1,fixed:1,q:`¿De qué conjugación es <b>${x.f}</b>?`,o:['1.ª','2.ª','3.ª'],a:c,exp:`Viene de «${x.inf}».`}});
+const genReg=n=>Array.from({length:n},()=>{const x=randForm(true);return {t:'mc',fixed:1,q:`¿Cómo es la forma <b>${x.f}</b> (${x.inf})?`,o:[R1,R2,R3,R4],a:R1,exp:`${x.r}-${x.f.slice(x.r.length)}: misma raíz que ${x.inf} y las desinencias normales de su conjugación.`}});
+const genWrite=n=>Array.from({length:n},()=>{const x=randForm(false);const pn=x.ti==='Imperativo'?'vosotros':`${PERS[x.i][0]} persona del ${PERS[x.i][1]}`;return {t:'in',q:`Escribe <b>${x.inf}</b> en ${x.ti.toLowerCase().replace('pret.','pretérito')}, ${pn}.`,a:[x.f],exp:`${x.inf} es regular: ${x.f}.`}});
+// irregulares extra
+IRR.push(['tengo','tener',R2,'teng-o: la raíz cambia (ten- → teng-).'],['vengo','venir',R2,'veng-o: la raíz cambia (ven- → veng-).'],['pongo','poner',R2,'pong-o: la raíz cambia (pon- → pong-).'],['juego','jugar',R2,'jueg-o: la raíz cambia (jug- → jueg-).'],['puedo','poder',R2,'pued-o: la raíz cambia (pod- → pued-).'],['cierro','cerrar',R2,'cierr-o: la raíz cambia (cerr- → cierr-).'],['vuelvo','volver',R2,'vuelv-o: la raíz cambia (volv- → vuelv-).'],['pierdo','perder',R2,'pierd-o: la raíz cambia (perd- → pierd-).'],['mido','medir',R2,'mid-o: la raíz cambia (med- → mid-).'],['sirvo','servir',R2,'sirv-o: la raíz cambia (serv- → sirv-).'],['anduviste','andar',R3,'and-uviste: la raíz se mantiene; lo regular sería «andaste».'],['estuvimos','estar',R3,'est-uvimos: la raíz se mantiene; lo regular sería «estamos».'],['fuimos','ser / ir',R4,'No queda nada de la raíz ni de las desinencias normales.'],['iba','ir',R4,'Del infinitivo «ir» no queda la raíz habitual y la desinencia -ba es propia.']);
+// defectivos
+const NAT=['llover','nevar','granizar','tronar','amanecer','anochecer','atardecer','relampaguear'];
+const genDefNat=()=>{const v=pickR(NAT),ti=pickR(['Pret. imperfecto','Pret. perfecto simple','Futuro simple','Pret. perfecto compuesto']);
+const ok=conj(v,ti,2);const bad=[conj(v,ti,5),conj(v,ti,3)];
+  return {t:'mc',q:`Elige la forma correcta de <b>${v}</b> en ${ti.toLowerCase().replace('pret.','pretérito')}.`,o:[ok,...bad],a:ok,exp:`${cap(v)} indica un fenómeno natural: solo se usa en 3.ª persona del singular (${ok}).`}};
+const HAYN=['muchos árboles en el parque','dos fuentes en la plaza','varios niños en el huerto','tres museos en la ciudad','muchas flores en el jardín','demasiados coches en la calle','unas escaleras mecánicas en la cuesta','muchas personas en la plaza'];
+const HAYT=[['Ahora','hay','han','hemos'],['Antes','había','habían','habíamos'],['El año que viene','habrá','habrán','habremos']];
+const genDefHay=()=>{const [m,ok,bad,bad2]=pickR(HAYT),x=pickR(HAYN);return mc('Completa con el verbo <b>haber</b>.',[ok,bad,bad2],ok,'Haber no auxiliar solo se conjuga en 3.ª persona del singular, aunque lo que sigue esté en plural.',`${m} ●●● ${x}.`)};
+const SOLOK=['suelo','sueles','suele','solemos','soléis','suelen','solía','solías','solíamos','solíais','solían'],SOLBAD=['soleré','solerás','soleremos','solí','soliste','solimos','solió','solerían','soleríamos'];
+const genDefSol=()=>{const ok=pickR(SOLOK);return mc('¿Qué forma de <b>soler</b> SÍ existe?',[ok,...shuf(SOLBAD).slice(0,3)],ok,'Soler solo se conjuga en presente (suelo) y pretérito imperfecto (solía) de indicativo.')};
+const genDef=n=>Array.from({length:n},()=>pickR([genDefNat,genDefNat,genDefHay,genDefSol])());
+// familias y campos
+const FAMS=[['pan',['panadero','panadería','empanada','panecillo'],['pantalón','pantera','pantano']],['flor',['florero','floristería','florecer','florido'],['flotar','flojo','flota']],['calle',['callejón','callejero','callejear','callejuela'],['callar','callado']],['libro',['librería','librero','libreta'],['libre','libertad','libra']],['mar',['marinero','marino','submarino','marea'],['martes','marca','marcha']],['noche',['anoche','anochecer','medianoche'],['nota','novela','nombre']],['sol',['solar','soleado','girasol'],['soldado','soltar','soledad']],['papel',['papelera','papelería','papeleo'],['papá','papilla']],['zapato',['zapatero','zapatería','zapatilla'],['zafiro','zarpa']],['tierra',['terreno','terrestre','enterrar','aterrizar'],['terror','termómetro']],['casa',['casita','caserío','casero'],['cascada','cáscara','castillo']],['jardín',['jardinero','jardinería','jardinera'],['jarabe','jarra']],['dulce',['dulzura','endulzar','dulcería'],['ducha','duque']],['frío',['enfriar','resfriado','friolero'],['fresa','frito']],['leche',['lechero','lechería','lechoso'],['lejos','lección']]];
+const CAMPOS={'las herramientas':['destornillador','martillo','alicates','sierra','taladro'],'los muebles':['mesa','silla','armario','sofá','estantería','cama'],'los vehículos':['moto','coche','furgoneta','camión','autobús','bicicleta'],'las partes de un edificio':['tejado','fachada','cimientos','ventana','puerta','chimenea'],'las profesiones':['barrendero','cartera','repartidor','médica','bombero','panadera'],'los momentos del día':['mañana','tarde','noche','mediodía','madrugada'],'las frutas':['manzana','pera','plátano','naranja','fresa','uva'],'los instrumentos musicales':['guitarra','piano','violín','flauta','tambor','trompeta'],'los deportes':['fútbol','baloncesto','natación','tenis','balonmano','atletismo'],'los colores':['rojo','azul','verde','amarillo','morado','gris'],'el tiempo atmosférico':['lluvia','nieve','granizo','tormenta','niebla','viento'],'las emociones':['alegría','tristeza','miedo','enfado','sorpresa','vergüenza']};
+const CK=Object.keys(CAMPOS);
+const genFamIntr=()=>{const [b,m,l]=pickR(FAMS),i=pickR(l);return mc(`¿Qué palabra NO es de la familia de <b>${b}</b>?`,[...shuf(m).slice(0,3),i],i,`«${i}» se parece, pero no comparte la raíz ni el significado de «${b}».`)};
+const genFamPick=()=>{const [b,m]=pickR(FAMS),ok=pickR(m),others=shuf(FAMS.filter(f=>f[0]!==b)).slice(0,3).map(f=>pickR(f[2]));return mc(`¿Qué palabra pertenece a la familia de <b>${b}</b>?`,[ok,...others],ok,`«${ok}» comparte la raíz de «${b}».`)};
+const genCampoIntr=()=>{const k=pickR(CK),o=pickR(CK.filter(x=>x!==k)),i=pickR(CAMPOS[o]);return mc(`¿Qué palabra NO es del campo semántico de <b>${k}</b>?`,[...shuf(CAMPOS[k]).slice(0,3),i],i,`«${i}» pertenece al campo semántico de ${o}.`)};
+const genCampoName=()=>{const k=pickR(CK);return mc('¿Cuál es el nombre del campo semántico de estas palabras?',[k,...shuf(CK.filter(x=>x!==k)).slice(0,3)],k,'Comparten parte de su significado.',shuf(CAMPOS[k]).slice(0,4).join(' · '))};
+const genFoC=()=>{if(Math.random()<.5){const [b,m]=pickR(FAMS);return mc('¿Qué forman estas palabras?',[F,C],F,`Todas tienen la misma raíz que «${b}».`,shuf([b,...m]).slice(0,3).join(' · '))}const k=pickR(CK);return mc('¿Qué forman estas palabras?',[F,C],C,`No comparten raíz, pero sí significado: ${k}.`,shuf(CAMPOS[k]).slice(0,3).join(' · '))};
+const genFam=n=>Array.from({length:n},()=>pickR([genFamIntr,genFamPick,genCampoIntr,genCampoName,genFoC])());
+// recursos literarios
+LIT.push(['El ruido con que rueda la ronca tempestad.',0,'Se repite el sonido de la r.'],['Mi mamá me mima mucho.',0,'Se repite el sonido de la m.'],['Susurra el suave silbido del viento.',0,'Se repite el sonido de la s.'],['Corre, corre, que llegamos tarde.',1,'Se repite la palabra «corre».'],['Poco a poco, paso a paso, llegaremos.',1,'Se repiten palabras para reforzar la idea.'],['Nunca, nunca, nunca me rendiré.',1,'Se repite «nunca» para reforzar la idea.'],['Tu sonrisa es un sol.',2,'Identifica la sonrisa con el sol, sin «como».'],['Las estrellas son diamantes del cielo.',2,'Identifica las estrellas con diamantes.'],['El mar es un espejo azul.',2,'Identifica el mar con un espejo.'],['Duerme como un tronco.',3,'Compara usando «como».'],['Es fuerte como un roble.',3,'Compara usando «como».'],['Tenía las manos frías como el hielo.',3,'Compara usando «como».'],['Es tan alto como una jirafa.',3,'Compara usando «tan… como».'],['El sol nos sonríe cada mañana.',4,'El sol no sonríe: se le da una acción humana.'],['Las hojas bailaban con el viento.',4,'Las hojas no bailan: acción humana.'],['La ciudad dormía tranquila.',4,'Una ciudad no duerme: cualidad humana.'],['El reloj se quejaba en la pared.',4,'Un reloj no se queja: acción humana.'],['Hace un siglo que no te veo.',5,'Exagera el tiempo que ha pasado.'],['Lloró ríos de lágrimas.',5,'Exageración.'],['Te he esperado una eternidad.',5,'Exageración.'],['Pesa tanto que no lo levanta ni una grúa.',5,'Exageración.']);
+const genLitRev=()=>{const k=Math.random()*6|0,ok=pickR(LIT.filter(x=>x[1]===k)),others=shuf([0,1,2,3,4,5].filter(j=>j!==k)).slice(0,3).map(j=>pickR(LIT.filter(x=>x[1]===j)));return mc(`¿Cuál de estos ejemplos es una <b>${L[k].toLowerCase()}</b>?`,[ok[0],...others.map(o=>o[0])],ok[0],ok[2])};
+const genLit=n=>Array.from({length:n},()=>{if(Math.random()<.35)return genLitRev();const [x,i,exp]=pickR(LIT);return {t:'mc',fixed:1,cols:2,q:'¿Qué recurso literario aparece?',x,o:L,a:L[i],exp}});
+// ortografía
+const ADJ=['fácil','rápida','lenta','cortés','ágil','útil','débil','difícil','cómoda','última','pública','lógica','mágica','cómica','sincera','alegre','tranquila','feliz','triste','suave','fuerte','amable','clara','segura','cariñosa','educada','práctica','hábil','fría','científica','perfecta','lujosa','obvia','igual','justa','tímida','sola','tranquila','increíble','sencilla'];
+const sinT=s=>s.normalize('NFD').replace(/[́]/g,'').normalize('NFC');
+const conT=s=>s.replace(/[aeiou]/,v=>({a:'á',e:'é',i:'í',o:'ó',u:'ú'}[v]));
+const advWrong=a=>{const ok=a+'mente';return [...new Set([ok!==sinT(ok)?sinT(ok):conT(ok),a+'ménte',ok!==sinT(ok)?sinT(a)+'ménte':conT(a)+'ménte'])].filter(w=>w!==ok).slice(0,2)};
+const advExp=a=>a!==sinT(a)?`«${a}» lleva tilde y el adverbio la mantiene.`:`«${a}» no lleva tilde, así que el adverbio tampoco.`;
+const genMente=n=>Array.from({length:n},()=>{const a=pickR(ADJ),ok=a+'mente';return mc(`Forma el adverbio en -mente de <b>${a}</b>.`,[ok,...advWrong(a)],ok,advExp(a),null,{big:1})});
+const genMenteIn=n=>Array.from({length:n},()=>{const a=pickR(ADJ);return {t:'in',q:`Forma el adverbio en <b>-mente</b> de «${a}».`,a:[a+'mente'],exp:advExp(a)}});
+ORT.push(['abrelatas',['abrelátas','ábrelatas'],'Llana terminada en -s: sin tilde.'],['cortacésped',['cortacesped','cortácesped'],'Llana terminada en consonante que no es -n ni -s: lleva tilde.'],['paraguas',['parágüas','paraguás'],'Llana terminada en -s: sin tilde.'],['lavaplatos',['laváplatos','lavaplátos'],'Llana terminada en -s: sin tilde.'],['mediodía',['mediodia','médiodia'],'La í lleva tilde, igual que en «día».'],['puntapié',['puntapie','púntapie'],'Aguda terminada en vocal.'],['veintitrés',['veintitres','véintitres'],'Aguda terminada en -s.'],['dieciséis',['dieciseis','diéciseis'],'Aguda terminada en -s.'],['decimotercero',['décimotercero','decimotércero'],'«Décimo» pierde la tilde: se acentúa como una sola palabra.'],['baloncesto',['baloncésto','balóncesto'],'Llana terminada en vocal: sin tilde.'],['pasatiempo',['pasatiémpo','pásatiempo'],'Llana terminada en vocal: sin tilde.'],['sacacorchos',['sacacórchos','sacacorchós'],'Llana terminada en -s: sin tilde.'],['rompecabezas',['rompecabézas','rómpecabezas'],'Llana terminada en -s: sin tilde.'],['cumpleaños',['cumpleáños','cúmpleaños'],'Llana terminada en -s: sin tilde.'],['girasol',['girasól','gírasol'],'Aguda terminada en -l: sin tilde.'],['altavoz',['altavóz','áltavoz'],'Aguda terminada en -z: sin tilde.'],['parabrisas',['parabrísas','parábrisas'],'Llana terminada en -s: sin tilde.'],['tiovivo',['tióvivo','tiovívo'],'Llana terminada en vocal: sin tilde.']);
+// texto histórico
+ORD.push({q:'Ordena las partes de este texto histórico.',items:['Colón llega a América','En 1492, Cristóbal Colón quería llegar a las Indias navegando hacia el oeste, y los Reyes Católicos apoyaron su viaje.','El 3 de agosto zarpó de Palos de la Frontera con tres barcos. Después de más de dos meses en el mar, el 12 de octubre un marinero vio tierra.','Aquel viaje puso en contacto Europa y América y cambió la historia de los dos continentes.']},
+{q:'Ordena las partes de este texto histórico.',items:['Los primeros Juegos Olímpicos modernos','A finales del siglo XIX, el francés Pierre de Coubertin quiso recuperar los antiguos Juegos de Grecia.','Primero reunió a deportistas de varios países. Más tarde, en 1896, se celebraron los primeros Juegos modernos en Atenas.','Desde entonces, los Juegos Olímpicos se celebran cada cuatro años y reúnen a deportistas de todo el mundo.']},
+{q:'Ordena las partes de este texto histórico.',items:['El descubrimiento de la penicilina','En 1928, en un laboratorio de Londres, Alexander Fleming investigaba las bacterias.','Antes de irse de vacaciones dejó unas placas de cultivo. A la vuelta vio que un moho había crecido y había destruido las bacterias. Después, estudió aquel moho: la penicilina.','Gracias a la penicilina nacieron los antibióticos, que han salvado millones de vidas.']});
+const TEMP=['antes','después','más tarde','luego','al principio','finalmente','entonces','mientras tanto','al día siguiente','años después'],NOTEMP=['porque','sin embargo','además','por lo tanto','aunque','es decir','pero','por ejemplo'];
+const genHis=()=>Math.random()<.5?(()=>{const ok=pickR(TEMP);return mc('¿Cuál de estas expresiones es un conector temporal?',[ok,...shuf(NOTEMP).slice(0,3)],ok,'Los conectores temporales ordenan los hechos en el tiempo.')})():(()=>{const ok=pickR(NOTEMP);return mc('¿Cuál de estas expresiones NO es un conector temporal?',[ok,...shuf(TEMP).slice(0,3)],ok,`«${ok}» no indica tiempo.`)})();
+// trucos sintácticos
+const NOUNS=[['perro','m'],['casa','f'],['libro','m'],['flor','f'],['jardín','m'],['ciudad','f'],['árbol','m'],['plaza','f'],['museo','m'],['fuente','f']];
+const DETS={m:['el','un','este','mi','aquel'],f:['la','una','esta','mi','aquella']},ADJS=[['grande','grande'],['bonito','bonita'],['antiguo','antigua'],['verde','verde'],['pequeño','pequeña'],['tranquilo','tranquila']];
+const genNucleo=()=>{const [n,g]=pickR(NOUNS),d=pickR(DETS[g]),a=pickR(ADJS)[g==='m'?0:1];
+  if(Math.random()<.3)return mc('¿Cuál es el núcleo del sintagma?',[a,'muy'],a,'«muy» acompaña al adjetivo, que es el núcleo (sintagma adjetival).',`muy ${a}`);
+  return mc('¿Cuál es el núcleo del sintagma?',[n,d,'muy',a],n,`Si quitas «${n}», el sintagma pierde el sentido: es un sintagma nominal.`,`${d} ${n} muy ${a}`)};
+const SUJ=[['Raúl','s'],['Los alumnos','p'],['Mi abuela','s'],['Las vecinas','p'],['El jardinero','s'],['Los bomberos','p']];
+const ACC=[['plantar',[['un árbol','m','s'],['unas flores','f','p'],['dos rosales','m','p']]],['pintar',[['la valla','f','s'],['los murales','m','p'],['un cuadro','m','s']]],['limpiar',[['la plaza','f','s'],['los cristales','m','p'],['el parque','m','s']]],['preparar',[['la cena','f','s'],['unos bocadillos','m','p'],['las mesas','f','p']]],['vender',[['la bicicleta','f','s'],['unos libros','m','p'],['el coche viejo','m','s']]],['recibir',[['una carta','f','s'],['los premios','m','p'],['un regalo','m','s']]]];
+const part=(v,g,n)=>v.slice(0,-2)+(v.endsWith('ar')?'ad':'id')+(g==='f'?'a':'o')+(n==='p'?'s':'');
+const low=s=>/^(El|La|Los|Las|Mi|Un|Una|Unos|Unas)\b/.test(s)?s[0].toLowerCase()+s.slice(1):s;
+const genPasiva=()=>{const [s,sn]=pickR(SUJ),[v,cds]=pickR(ACC),[cd,g,n]=pickR(cds);
+  const act=`${s} ${conj(v,'Pret. perfecto simple',sn==='s'?2:5)} ${cd}.`;
+  const ok=`${cap(cd)} ${n==='s'?'fue':'fueron'} ${part(v,g,n)} por ${low(s)}.`;
+  const sg=/^(La|Las|Mi abuela)/.test(s)?'f':'m';
+  const w1=`${cap(cd)} ${n==='s'?'es':'son'} ${part(v,g,n)} por ${low(s)}.`;
+  const w2=`${s} ${sn==='s'?'fue':'fueron'} ${part(v,sg,sn)} por ${cd}.`;
+  const w3=`${cap(cd)} ${n==='s'?'fueron':'fue'} ${part(v,g==='m'?'f':'m',n==='s'?'p':'s')} por ${low(s)}.`;
+  return mc('Pasa la oración a voz pasiva.',[ok,w1,w2,w3],ok,`El CD («${cd}») pasa a sujeto; «ser» en el mismo tiempo + participio que concuerda; el antiguo sujeto va con «por».`,act)};
+const genSin=n=>Array.from({length:n},()=>pickR([genNucleo,genPasiva])());
+const POOLX={raiz:()=>genSplit(40),conj:()=>genConjMC(60),irr:()=>genReg(12),pnt:()=>genPnt(40),def:()=>genDef(25),fam:()=>genFam(40),lit:()=>genLit(40),ort:()=>genMente(25),his:()=>ORD.slice(2).map(o=>({t:'ord',q:o.q,items:o.items})).concat(Array.from({length:10},genHis)),sin:()=>genSin(20)};
+const EXGEN={
+ medio:()=>[].concat(T('verbo',genSplit(3).concat(genConjMC(2))),T('pnt',genPnt(3)),T('irr',genReg(2)),T('def',genDef(3)),T('fam',genFam(4)),T('lit',genLit(4)),T('ort',genMente(3)),T('his',Array.from({length:3},genHis))),
+ alto:()=>[].concat(T('verbo',genWrite(4).concat(genSplit(2))),T('pnt',genPnt(3)),T('def',genDef(3)),T('fam',genFam(4)),T('lit',Array.from({length:3},genLitRev)),T('ort',genMenteIn(3)),T('sin',genSin(4)),T('his',ORD.slice(2).map(o=>({t:'ord',q:o.q,items:o.items}))))};
+// no repetir: primero las preguntas que no ha visto
+const qKey=q=>[q.t,q.q,q.x,q.w,q.f,q.items&&q.items[0]].join('|');
+function fresh(key,pool,n){const seen=(store.seen&&store.seen[key])||[],m=new Map();pool.forEach(q=>{const k=qKey(q);if(!m.has(k))m.set(k,q)});
+  const all=[...m.entries()],uns=shuf(all.filter(([k])=>!seen.includes(k))),old=all.filter(([k])=>seen.includes(k)).sort((a,b)=>seen.indexOf(a[0])-seen.indexOf(b[0]));
+  const out=uns.concat(old).slice(0,n);store.seen=store.seen||{};store.seen[key]=seen.filter(k=>!out.some(o=>o[0]===k)).concat(out.map(o=>o[0])).slice(-200);save();return out.map(o=>o[1])}
+/* ---------- Taller de escritura (pensado para dislexia: sin tiempo, 2 intentos, pistas y dictado) ---------- */
+const canSpeak='speechSynthesis' in window;
+function say(t,rate){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=rate||.9;const v=speechSynthesis.getVoices().find(x=>/^es/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const PRON=['yo','tú','él / ella','nosotros','vosotros','ellos / ellas'];
+const tLabel=ti=>ti.toLowerCase().replace('pret.','pretérito');
+const WIRR=[['yo','tener','presente','tengo'],['yo','venir','presente','vengo'],['yo','poner','presente','pongo'],['yo','salir','presente','salgo'],['yo','decir','presente','digo'],['yo','hacer','presente','hago'],['yo','conducir','presente','conduzco'],['yo','caber','presente','quepo'],['yo','poder','presente','puedo'],['yo','jugar','presente','juego'],['yo','pensar','presente','pienso'],['ella','dormir','presente','duerme'],['tú','ir','presente','vas'],['él','andar','pretérito perfecto simple','anduvo'],['yo','estar','pretérito perfecto simple','estuve'],['yo','decir','pretérito perfecto simple','dije'],['ellos','decir','pretérito perfecto simple','dijeron'],['ellos','ser','pretérito perfecto simple','fueron'],['yo','hacer','futuro simple','haré'],['nosotros','salir','futuro simple','saldremos'],['tú','decir','futuro simple','dirás'],['yo','tener','futuro simple','tendré'],['nosotros','ir','pretérito imperfecto','íbamos'],['yo','ser','pretérito imperfecto','era']];
+const wr=(q,a,exp,more)=>Object.assign({t:'wr',q,a:[].concat(a),exp},more||{});
+function genEsc(){const out=[];
+  for(let k=0;k<8;k++){const x=randForm(false);
+    out.push(x.ti==='Imperativo'?wr(`<b>vosotros</b> + ${x.inf} <small>(imperativo, una orden)</small>`,x.f,`Imperativo de ${x.inf} para vosotros: ${x.f}.`):wr(`<b>${PRON[x.i]}</b> + ${x.inf} <small>(${tLabel(x.ti)})</small>`,x.f,`${x.inf} es regular: ${x.f}.`))}
+  shuf(WIRR).slice(0,8).forEach(([p,v,ti,a])=>out.push(wr(`<b>${p}</b> + ${v} <small>(${ti})</small>`,a,`${v} es irregular: ${a}.`)));
+  for(let k=0;k<5;k++){const a=pickR(ADJ);out.push(wr(`Escribe el adverbio en -mente de <b>${a}</b>`,a+'mente',advExp(a)))}
+  for(let k=0;k<4;k++){const x=randForm(true);out.push(wr(`Escribe la <b>raíz</b> de «${x.f}»`,[x.r,x.r+'-'],`${x.inf}: quitamos -${x.t} y queda la raíz ${x.r}-.`))}
+  shuf(FAMS).slice(0,5).forEach(([b,m])=>out.push(wr(`Escribe una palabra de la <b>familia</b> de «${b}»`,m,`Valen, por ejemplo: ${m.join(', ')}.`,{open:1})));
+  if(canSpeak)shuf(ORT.map(o=>o[0])).slice(0,4).concat(shuf(ADJ).slice(0,2).map(a=>a+'mente')).forEach(w=>out.push(wr('Escucha y escribe la palabra',w,'Fíjate bien en la tilde.',{dict:w})));
+  return out}
+// compara letra a letra (LCS) para marcar solo lo que hay que corregir
+function lcs(a,b){const A=[...a],B=[...b],n=A.length,m=B.length,d=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=sinT(A[i])===sinT(B[j])?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const pa=[],pb=[];let i=0,j=0;while(i<n&&j<m){if(sinT(A[i])===sinT(B[j])){pa[i]=j;pb[j]=i;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+  return {A,B,pa,pb,score:d[0][0]}}
+const closest=(v,arr)=>arr.map(a=>[a,lcs(v,a).score-Math.abs(a.length-v.length)*.1]).sort((x,y)=>y[1]-x[1])[0][0];
+function markTry(v,target){const {A,B,pa}=lcs(v,target);let miss=B.length-pa.filter(x=>x!=null).length;
+  return {html:A.map((c,i)=>pa[i]==null?`<span class="x">${esc(c)}</span>`:c!==B[pa[i]]?`<span class="t">${esc(c)}</span>`:esc(c)).join(''),miss}}
+function markAns(v,target){const {A,B,pb}=lcs(v,target);return B.map((c,j)=>pb[j]==null||A[pb[j]]!==c?`<span class="t">${esc(c)}</span>`:esc(c)).join('')}
+
 const GAMES=[
+{id:'esc',name:'Taller de escritura',sub:'Escribe tú las palabras, sin prisa y con pistas',col:'#2f6fd1',ico:'✎',tip:'<ul><li>No hay tiempo: tómatelo con calma.</li><li>Tienes <b>dos intentos</b>. Si fallas, te marco en naranja o rojo solo las letras que hay que revisar.</li><li>El botón <b>Pista</b> te enseña cuántas letras tiene, la primera letra y, al final, las letras desordenadas para tocarlas.</li><li>Con el altavoz puedes oír la pregunta. En el dictado, escucha la palabra las veces que quieras.</li></ul>',pool:()=>[]},
 {id:'raiz',name:'Cazaraíces',sub:'Separa raíz y desinencia',col:'#17818a',ico:'R',tip:'<p>La <b>raíz</b> aporta el significado. Para encontrarla, quita -ar, -er o -ir al infinitivo: naveg-ar, perd-er, dec-ir.</p><p>Las <b>desinencias</b> indican persona, número, tiempo y modo: naveg-<b>aban</b>, perd-<b>erías</b>.</p>',pool:()=>RAIZ.map(([w,c,inf])=>({t:'split',w,c,inf,exp:`Infinitivo: ${inf} → raíz ${w.slice(0,c)}-.`}))},
 {id:'conj',name:'Contrarreloj',sub:'¿1.ª, 2.ª o 3.ª conjugación? 45 segundos',col:'#d23a3f',ico:'⏱',rush:45,tip:'<ul><li>1.ª conjugación: -ar (reg-ar)</li><li>2.ª conjugación: -er (crec-er)</li><li>3.ª conjugación: -ir (reduc-ir)</li></ul><p>Si es una forma conjugada, piensa primero en su infinitivo.</p>',pool:()=>CONJ.map(([v,c,inf])=>({t:'mc',big:1,fixed:1,q:`¿De qué conjugación es <b>${v}</b>?`,o:['1.ª','2.ª','3.ª'],a:['1.ª','2.ª','3.ª'][c-1],exp:inf?`Viene de «${inf}».`:`Termina en -${['ar','er','ir'][c-1]}.`}))},
 {id:'irr',name:'¿Regular o irregular?',sub:'Raíz, desinencia o ambas',col:'#e8741f',ico:'I',tip:'<p><b>Regulares</b>: mantienen la raíz y usan las desinencias del modelo (amar, temer, vivir).</p><p><b>Irregulares</b>: cambian en la raíz (dij-o), en la desinencia (and-uvo) o en ambas (era).</p><p>Para comprobarlo, conjuga en presente, pretérito perfecto simple y futuro simple.</p>',pool:()=>IRR.map(([f,inf,a,exp])=>({t:'mc',fixed:1,q:`¿Cómo es la forma <b>${f}</b> (${inf})?`,o:[R1,R2,R3,R4],a,exp}))},
@@ -416,22 +567,29 @@ mc('¿Qué tipo de sintagma es?',['nominal','verbal','adjetival','adverbial'],'n
 mc('¿Cuál es el núcleo del sintagma?',['en','tu','casa'],'en','La preposición siempre es núcleo de su sintagma.','(en) tu casa'),
 mc('Pasa la oración a voz pasiva.',['Unas monedas fueron encontradas por Raúl.','Unas monedas encontraron a Raúl.','Raúl fue encontrado por unas monedas.','Unas monedas son encontradas por Raúl.'],'Unas monedas fueron encontradas por Raúl.','CD → sujeto; ser en el mismo tiempo + participio; sujeto → «por Raúl».','Raúl encontró unas monedas.'),
 mc('Pasa la oración a voz pasiva.',['Un árbol fue plantado por los alumnos.','Los alumnos fueron plantados por un árbol.','Un árbol plantó a los alumnos.','Un árbol es plantado por los alumnos.'],'Un árbol fue plantado por los alumnos.','plantaron → fue plantado.','Los alumnos plantaron un árbol.')]))}};
-const pickExam=(bank,n)=>{const g={};shuf(bank).forEach(q=>(g[q.tp]=g[q.tp]||[]).push(q));const ks=shuf(Object.keys(g)),out=[];let add=true;while(out.length<n&&add){add=false;for(const k of ks)if(out.length<n&&g[k].length){out.push(g[k].pop());add=true}}return shuf(out)};
+const pickExam=(bank,n,id)=>{const seen=(store.seen&&store.seen['ex-'+id])||[],g={};
+  shuf(bank).forEach(q=>(g[q.tp]=g[q.tp]||[]).push(q));
+  for(const k in g)g[k].sort((x,y)=>seen.indexOf(qKey(x))-seen.indexOf(qKey(y)));
+  const ks=shuf(Object.keys(g)),out=[],used=new Set();let add=true;
+  while(out.length<n&&add){add=false;for(const k of ks){while(g[k].length&&used.has(qKey(g[k][0])))g[k].shift();if(out.length<n&&g[k].length){const q=g[k].shift();used.add(qKey(q));out.push(q);add=true}}}
+  store.seen=store.seen||{};store.seen['ex-'+id]=seen.filter(k=>!used.has(k)).concat([...used]).slice(-300);save();return shuf(out)};
 
 /* ---------- Motor ---------- */
 let cur=null,tick=null;
 const show=id=>{for(const s of ['home','play','result'])$('#'+s).classList.toggle('hidden',s!==id);window.scrollTo(0,0)};
 const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!¡¿?]+$/,'');
-const ansText=q=>q.t==='mc'?q.a:q.t==='in'?q.a[0]:q.t==='split'?q.w.slice(0,q.c)+'-'+q.w.slice(q.c):q.t==='pnt'?`${q.p} persona del ${q.n}, ${q.ti}`:q.items.map((t,i)=>PARTS[i]+': «'+t.slice(0,38)+(t.length>38?'…':'')+'»').join(' · ');
+const ansText=q=>q.t==='mc'?q.a:(q.t==='in'||q.t==='wr')?q.a[0]:q.t==='split'?q.w.slice(0,q.c)+'-'+q.w.slice(q.c):q.t==='pnt'?`${q.p} persona del ${q.n}, ${q.ti}`:q.items.map((t,i)=>PARTS[i]+': «'+t.slice(0,38)+(t.length>38?'…':'')+'»').join(' · ');
 const givenText=(q,v)=>v==null?'(sin responder)':q.t==='split'?q.w.slice(0,v)+'-'+q.w.slice(v):q.t==='pnt'?`${v.p||'?'} persona del ${v.n||'?'}, ${v.ti||'?'}`:q.t==='ord'?'orden '+(v.map(i=>i+1).join('-')):v;
-const check=(q,v)=>v!=null&&(q.t==='mc'?v===q.a:q.t==='in'?q.a.map(norm).includes(norm(v)):q.t==='split'?v===q.c:q.t==='pnt'?v.p===q.p&&v.n===q.n&&v.ti===q.ti:v.join()==='0,1,2,3');
-const qTitle=q=>q.t==='split'?`Separa raíz y desinencia: <b>${q.w}</b>`:q.t==='pnt'?`Analiza <b>${q.f}</b> (${q.v})`:q.q;
+const check=(q,v)=>v!=null&&(q.t==='mc'?v===q.a:(q.t==='in'||q.t==='wr')?q.a.map(norm).includes(norm(v)):q.t==='split'?v===q.c:q.t==='pnt'?v.p===q.p&&v.n===q.n&&v.ti===q.ti:v.join()==='0,1,2,3');
+const qTitle=q=>q.dict?'Dictado: escucha y escribe la palabra':q.t==='split'?`Separa raíz y desinencia: <b>${q.w}</b>`:q.t==='pnt'?`Analiza <b>${q.f}</b> (${q.v})`:q.q;
 
 function start(kind,id){
   let qs,name,g=null;
-  if(kind==='game'){g=GAMES.find(x=>x.id===id);name=g.name;const pool=g.pool();
-    qs=g.rush?shuf(pool).concat(shuf(pool)):g.keepOrd?[pool[0]].concat(shuf(pool.slice(2)).slice(0,8),[pool[1]]):shuf(pool).slice(0,10);}
-  else{name=EXAMS[id].name;qs=pickExam(EXAMS[id].qs,EXN);}
+  if(kind==='game'){g=GAMES.find(x=>x.id===id);name=g.name;let pool=g.pool();if(POOLX[id])pool=pool.concat(POOLX[id]());if(id==='esc')pool=genEsc();
+    if(g.rush)qs=shuf(pool).concat(shuf(pool));
+    else if(id==='his'){qs=shuf(fresh('his-o',pool.filter(q=>q.t==='ord'),2).concat(fresh('his',pool.filter(q=>q.t!=='ord'),8)))}
+    else qs=fresh(id,pool,10);}
+  else{name=EXAMS[id].name;qs=pickExam(EXAMS[id].qs.concat(EXGEN[id]()),EXN,id);}
   qs=qs.map(q=>Object.assign({},q,{_o:q.t==='mc'?(q.fixed?q.o:shuf(q.o)):null,_f:q.t==='ord'?shuf([0,1,2,3]):null}));
   cur={kind,id,g,name,qs,i:0,score:0,streak:0,log:[],t0:Date.now(),left:g&&g.rush};
   $('#gname').textContent=name;$('#tipTxt').innerHTML=g?g.tip:'';$('#tip').classList.toggle('hidden',!g);$('#tip').open=false;
@@ -454,6 +612,16 @@ function render(){
     b.querySelectorAll('.opt').forEach(el=>el.onclick=()=>{if(cur.done)return;b.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');ready(el.dataset.v);if(cur.kind==='game')submit()});}
   else if(q.t==='in'){b.innerHTML=qt+`<input class="txt" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí"><div class="hint">Cuida las tildes: cuentan.</div>`;
     const i=$('#inp');i.oninput=()=>ready(i.value.trim()||null);i.onkeydown=e=>{if(e.key==='Enter'&&cur.val!=null)submit()};setTimeout(()=>i.focus(),50);}
+  else if(q.t==='wr'){cur.tries=0;let hint=0;const w=q.a[0];
+    b.innerHTML=(q.dict?`<p class="qt">Escucha y escribe la palabra</p><div class="say"><button class="btn alt" id="sp1">▶ Escuchar</button><button class="btn ghost" id="sp2">Más despacio</button></div>`:`<p class="qt wq">${q.q}</p>`)+`<input class="txt w2" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escribe aquí" aria-label="Tu respuesta"><div class="wrow"><button class="ch" id="hintB">Pista</button><span class="hint" id="hintN" style="margin:0"></span></div><div class="hintbox" id="hintBox"></div>`;
+    const i=$('#inp');i.oninput=()=>ready(i.value.trim()||null);i.onkeydown=e=>{if(e.key==='Enter'&&cur.val!=null)submit()};setTimeout(()=>i.focus(),50);
+    if(q.dict){$('#sp1').onclick=()=>say(q.dict,.85);$('#sp2').onclick=()=>say(q.dict,.5);setTimeout(()=>say(q.dict,.85),350)}
+    $('#hintB').onclick=()=>{if(cur.done)return;hint=Math.min(3,hint+1);const hb=$('#hintBox');cur.hinted=1;
+      if(hint<3)hb.innerHTML=`<div class="boxes">${[...w].map((c,k)=>`<i>${hint>1&&(k===0||c===' ')?esc(c):''}</i>`).join('')}</div>`;
+      else{hb.innerHTML=`<div class="tiles">${shuf([...w].map((c,k)=>[c,k])).map(([c,k])=>`<button class="tile" data-c="${esc(c)}">${esc(c)}</button>`).join('')}<button class="tile" id="bk" aria-label="Borrar la última letra">⌫</button></div>`;
+        hb.querySelectorAll('.tile[data-c]').forEach(t=>t.onclick=()=>{if(cur.done)return;i.value+=t.dataset.c;t.classList.add('used');i.dispatchEvent(new Event('input'))});
+        $('#bk').onclick=()=>{if(cur.done)return;const last=i.value.slice(-1);i.value=i.value.slice(0,-1);const u=[...hb.querySelectorAll('.tile.used')].reverse().find(t=>t.dataset.c===last);if(u)u.classList.remove('used');i.dispatchEvent(new Event('input'))};$('#hintB').disabled=true}
+      $('#hintN').textContent=[`Tiene ${[...w].length} letras.`,`Empieza por «${w[0]}».`,'Toca las letras en orden.'][hint-1]+(q.open?' (es una de las posibles)':'')};}
   else if(q.t==='split'){let h='';[...q.w].forEach((ch,k)=>{if(k)h+=`<button class="g" data-c="${k}" aria-label="Cortar antes de la letra ${k+1}"></button>`;h+=`<span class="l" data-k="${k}">${esc(ch)}</span>`});
     b.innerHTML=qt+`<div class="hint" style="text-align:center;margin:0">Toca el hueco entre dos letras para cortar la palabra.</div><div class="split">${h}</div><div class="legend"><span class="a">■ raíz</span><span class="b">■ desinencia</span></div>`;
     b.querySelectorAll('.g').forEach(el=>el.onclick=()=>{if(cur.done)return;const c=+el.dataset.c;b.querySelectorAll('.g').forEach(x=>x.classList.toggle('on',x===el));b.querySelectorAll('.l').forEach(l=>{l.className='l '+(+l.dataset.k<c?'r':'d')});ready(c)});}
@@ -474,6 +642,15 @@ function submit(){
   const q=cur.qs[cur.i],v=cur.val,ok=check(q,v);
   if(cur.kind==='exam'){cur.log.push({q,v,ok});if(ok)cur.score++;return next()}
   if(cur.done)return next();
+  if(q.t==='wr'){const val=norm(v||'');const target=closest(val,q.a);
+    if(!ok&&cur.tries===0){cur.tries=1;const m=markTry(val,target),tildeOnly=q.a.some(a=>sinT(a)===sinT(val));
+      const fb=$('#fb');fb.className='fb bad';fb.innerHTML=`<h3>¡Casi! Tienes otro intento</h3><div class="dw">${m.html||'…'}</div><p>${tildeOnly?'Solo falla la tilde: ¿dónde va?':`Revisa las letras marcadas.${m.miss?` Te falta${m.miss>1?'n':''} ${m.miss} letra${m.miss>1?'s':''}.`:''}`}</p>`;
+      const go=$('#go');go.textContent='Comprobar otra vez';$('#inp').focus();return}
+    cur.done=true;cur.log.push({q,v,ok});const pts=ok?(cur.tries?.5:1):0;cur.score+=pts;cur.streak=ok?cur.streak+1:0;
+    $('#streak').textContent=cur.streak>=3?`¡Racha de ${cur.streak}!`:'';$('#score').textContent=String(cur.score).replace('.',',')+' pts';$('#inp').disabled=true;
+    const fb=$('#fb');fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=ok?`<h3>${cur.tries?'¡Bien! A la segunda':'¡Correcto!'}</h3><div class="dw">${esc(val)}</div>${q.open?`<p>${esc(q.exp)}</p>`:''}`:`<h3>Se escribe así:</h3><div class="dw">${markAns(val,target)}</div><p>${esc(q.exp)}</p>`;
+    if(q.dict&&!ok)say(target,.8);
+    const go=$('#go');go.classList.remove('hidden');go.disabled=false;go.textContent=cur.i===cur.qs.length-1?'Ver resultado':'Siguiente';go.focus();return}
   cur.done=true;cur.log.push({q,v,ok});
   if(ok){cur.score++;cur.streak++}else cur.streak=0;
   $('#streak').textContent=cur.streak>=3?`¡Racha de ${cur.streak}!`:'';
@@ -494,7 +671,7 @@ function finish(){
   if(c.kind==='game'){
     const n=c.log.length,st=c.g.rush?(c.score>=15?3:c.score>=10?2:c.score>=6?1:0):(c.score>=9?3:c.score>=7?2:c.score>=5?1:0);
     store.stars[c.id]=Math.max(store.stars[c.id]||0,st);save();
-    box.innerHTML=`<h2>${esc(c.name)}</h2><div class="bigstars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="grade">${c.score}<small> / ${c.g.rush?n:c.qs.length}</small></div><p>${c.g.rush?`Has acertado ${c.score} en 45 segundos.`:''} ${st===3?'¡Dominas este tema!':st===2?'¡Muy bien! Repasa los fallos y a por la tercera estrella.':'Repasa la teoría y vuelve a intentarlo.'}</p><div class="btns"><button class="btn" id="again">Jugar otra vez</button><button class="btn ghost" id="home2">Volver al inicio</button></div>`;
+    box.innerHTML=`<h2>${esc(c.name)}</h2><div class="bigstars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="grade">${String(c.score).replace('.',',')}<small> / ${c.g.rush?n:c.qs.length}</small></div><p>${c.g.rush?`Has acertado ${c.score} en 45 segundos.`:''} ${st===3?'¡Dominas este tema!':st===2?'¡Muy bien! Repasa los fallos y a por la tercera estrella.':'Repasa la teoría y vuelve a intentarlo.'}</p><div class="btns"><button class="btn" id="again">Jugar otra vez</button><button class="btn ghost" id="home2">Volver al inicio</button></div>`;
   }else{
     const nota=Math.round(c.score/c.qs.length*100)/10,s=(Date.now()-c.t0)/1000|0;
     store.exams[c.id]=Math.max(store.exams[c.id]||0,nota);save();
@@ -510,13 +687,18 @@ function home(){clearInterval(tick);cur=null;drawHome();show('home')}
 function drawHome(){
   $('#games').innerHTML=GAMES.map(g=>{const s=store.stars[g.id]||0;return `<button class="card" data-g="${g.id}"><span class="ico" style="background:${g.col}">${g.ico}</span><span><h3>${g.name}</h3><small>${g.sub}</small></span><span class="stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span></button>`}).join('');
   $('#games').querySelectorAll('.card').forEach(el=>el.onclick=()=>start('game',el.dataset.g));
-  const tot=GAMES.reduce((a,g)=>a+(store.stars[g.id]||0),0);$('#pStars').textContent=`★ ${tot} / 30`;
+  const tot=GAMES.reduce((a,g)=>a+(store.stars[g.id]||0),0);$('#pStars').textContent=`★ ${tot} / ${GAMES.length*3}`;
   const e=store.exams,f=n=>String(n).replace('.',',');
   $('#pExams').textContent=e.medio==null&&e.alto==null?'Exámenes: sin hacer':`Mejor nota · medio ${e.medio!=null?f(e.medio):'–'} · alto ${e.alto!=null?f(e.alto):'–'}`;
   $('#bmedio').textContent=e.medio!=null?'Mejor: '+f(e.medio):'';$('#balto').textContent=e.alto!=null?'Mejor: '+f(e.alto):'';
 }
 document.querySelectorAll('[data-exam]').forEach(el=>el.onclick=()=>start('exam',el.dataset.exam));
 $('#go').onclick=submit;
+$('#spk').onclick=()=>{if(!cur)return;const q=cur.qs[cur.i];if(q.dict)return say(q.dict,.85);
+  let t=qTitle(q).replace(/<[^>]+>/g,'').replace(/\+/g,',').replace(/→/g,',');if(q.x)t+='. '+q.x.replace(/●●●/g,', hueco,');if(q.t==='mc')t+='. Opciones: '+q._o.join('; ');say(t)};
+if(!canSpeak)$('#spk').classList.add('hidden');
+const setDys=on=>{document.body.classList.toggle('dys',on);const b=$('#dysB');b.textContent='Letra clara: '+(on?'sí':'no');b.setAttribute('aria-pressed',on)};
+setDys(store.dys!==false);$('#dysB').onclick=()=>{store.dys=!document.body.classList.contains('dys');save();setDys(store.dys)};
 let warnT=null;
 $('#back').onclick=()=>{const b=$('#back');if(cur&&cur.log.length&&!b.classList.contains('warn')){b.classList.add('warn');b.textContent='¿Salir?';clearTimeout(warnT);warnT=setTimeout(()=>{b.classList.remove('warn');b.textContent='✕'},2500);return}b.classList.remove('warn');b.textContent='✕';home()};
 if(/github\.io$/.test(location.hostname))$('#homeLink').innerHTML='<a href="./" style="display:inline-block;margin:0 0 10px;color:var(--teal);font-weight:800;text-decoration:none">← Juegos de Lengua</a>';
