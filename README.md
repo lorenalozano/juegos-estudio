@@ -13,7 +13,7 @@ estilos.css                 Estilos comunes de todos los menús
   lengua/                   lengua-tema2-quest.html, expedicion-verbo.html (Tema 3: 11 juegos + 2 exámenes)
   ingles/                   landscape-explorer.html
   ciencias-naturales/       cuerpo-quest.html
-spelling-words-lab/         App Spelling & Words Lab v1.1 (ES + EN). Es la versión compilada de un
+spelling-words-lab/         App Spelling & Words Lab v1.2 (ES + EN). Es la versión compilada de un
                             proyecto aparte: no editar a mano, se reemplaza la carpeta entera.
 1-eso/
   index.html                Menú de asignaturas de 1º ESO
