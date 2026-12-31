@@ -20,7 +20,7 @@ spelling-words-lab/         App Spelling & Words Lab v1.2 (ES + EN). Es la versi
   biologia-geologia/        index.html = elegir tema → unit-2-atmosphere.html / unit-1-geosphere.html
                             Unit 2: atmosphere (quest, 6 section games, 2 exams) · Unit 1: geosphere, mineral, rocks · General (all units): elements
   lengua/                   tildes-quest.html
-  ingles/                   verb-quest.html
+  ingles/                   verb-quest.html, unit-quest.html (vocabulario y gramática por unidades)
   educacion-fisica/         skeleton-quest.html
 ```
 
@@ -32,3 +32,7 @@ spelling-words-lab/         App Spelling & Words Lab v1.2 (ES + EN). Es la versi
 4. Si es una asignatura o un curso nuevo, copiar un `index.html` vecino como plantilla.
 
 Cada juego es un único archivo HTML que debe empezar por `<!DOCTYPE html>` y llevar `<meta charset="utf-8">`.
+
+## Añadir una unidad a Unit Quest (English 1º ESO)
+
+Todo el contenido está en `UNITS`, al principio del script de `1-eso/ingles/unit-quest.html`; el formato se explica en el comentario de encima. Se añade un bloque con el número de la unidad (o el `grammar` que falte en una existente) y los menús, el progreso y el examen se adaptan solos. Después, actualizar las unidades en la tarjeta de `1-eso/ingles/index.html`.
